@@ -134,6 +134,59 @@ def repeat_to_max_len(
     return [extend_list(lst) for lst in lists]
 
 
+def trim_short_final_segment(
+    seq_lens: torch.Tensor, segment_samples: int, min_segment_samples: int
+) -> torch.Tensor:
+    """Drops a final streaming segment that is too short to encode.
+
+    Streaming models transcribe audio in segments of `segment_samples`. When an input is
+    a few samples longer than a multiple of the segment size, its last segment is shorter
+    than the receptive field of the wav2vec2 feature extractor and the encoder fails.
+    Training drops these residues (see `Wav2Vec2LlamaModel.prepare_streaming_batch`), so
+    inference does the same: a residue of at most `min_segment_samples` is trimmed, as
+    long as at least one full segment remains.
+
+    With the default `min_audio_ms` of 25 ms (400 samples at 16 kHz), the threshold
+    matches the receptive field of the feature extractor, so every remaining segment
+    yields at least one encoder frame.
+
+    Returns the new sequence lengths.
+    """
+    residues = seq_lens % segment_samples
+    trim_mask = (
+        (residues > 0)
+        & (residues <= min_segment_samples)
+        & (seq_lens > segment_samples)
+    )
+    return torch.where(trim_mask, seq_lens - residues, seq_lens)
+
+
+def split_streaming_segments(
+    seqs: torch.Tensor,
+    seq_lens: torch.Tensor,
+    segment_samples: int,
+    min_segment_samples: int,
+) -> Tuple[List[torch.Tensor], List[List[int]], torch.Tensor]:
+    """Splits a padded audio batch into the segments decoded by streaming models.
+
+    A final residue of at most `min_segment_samples` is dropped first, see
+    `trim_short_final_segment`.
+
+    Returns the segments (each `[batch, <= segment_samples]`), the length of every sample
+    in every segment (0 once the sample has ended), and the number of segments per sample.
+    """
+    seq_lens = trim_short_final_segment(seq_lens, segment_samples, min_segment_samples)
+    seqs = seqs[:, : int(seq_lens.max())]
+    n_segments = torch.ceil(seq_lens / segment_samples).int()
+
+    segments = list(torch.split(seqs, segment_samples, 1))
+    segment_lens = [
+        torch.clamp(seq_lens - i * segment_samples, min=0, max=segment_samples).tolist()
+        for i in range(len(segments))
+    ]
+    return segments, segment_lens, n_segments
+
+
 def assert_max_length(
     audio_data: Dict[str, Any], target_sample_rate: int = 16000
 ) -> Dict[str, Any]:
@@ -338,24 +391,27 @@ class ASRInferencePipeline:
             segment_samples = int(
                 self.streaming_config.segment_secs * self.streaming_config.sample_rate
             )
-            source_seq_lens = torch.tensor(batch.source_seq_lens, device=self.device)
-            n_segments = torch.ceil(source_seq_lens / segment_samples).int()
+            min_segment_samples = (
+                self.streaming_config.sample_rate
+                * self.streaming_config.min_audio_ms
+                // 1000
+            )
+            audio_segments, segment_lens, n_segments = split_streaming_segments(
+                batch.source_seqs,
+                torch.tensor(batch.source_seq_lens, device=self.device),
+                segment_samples,
+                min_segment_samples,
+            )
 
             assert isinstance(batch.example, dict)
             batch.example["n_segments"] = n_segments
 
-            audio_segments = torch.split(batch.source_seqs, segment_samples, 1)
             audio_embeddings: List[ModalityInput] = []
-            for i, segment in enumerate(audio_segments):
-                seg_lengths = torch.clamp(
-                    source_seq_lens - i * segment_samples,
-                    min=0,
-                    max=segment_samples,
-                )
+            for segment, seg_lens in zip(audio_segments, segment_lens):
                 modality_input = ModalityInput(
                     modality=Modality.AUDIO,
                     seqs=segment.to(self.device),
-                    seq_lens=seg_lengths.tolist(),
+                    seq_lens=seg_lens,
                     loss=False,
                     embedded=False,
                 )
