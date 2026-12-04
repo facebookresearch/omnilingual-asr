@@ -27,9 +27,13 @@ classifiers=[
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "fairseq2[arrow]>=0.5.2,<=0.6.0",
-    "pyarrow>=20.0.0",
+    # pyarrow 26 checks for NumPy 2 at import time without declaring it, while
+    # fairseq2 <=0.6 requires numpy~=1.23.
+    "pyarrow>=20.0.0,<26",
     "torch",
-    "torchaudio",
+    # torchaudio 2.11 no longer pins torch, so it gets installed next to the torch that
+    # fairseq2n pins (2.8.0) and fails to load. Revisit when fairseq2n moves past 2.10.
+    "torchaudio<2.11",
     "numba",
     "pandas",
     "numpy",
