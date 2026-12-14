@@ -9,6 +9,7 @@ This trial covers **10 recordings from two Zomi speakers**. Start with slots
 | [review.csv](review.csv) | Enter the exact reviewed transcript in each row. File paths, speaker slots, and the test split are already filled in. |
 | [recording-log.csv](recording-log.csv) | Record actual conditions, the device category, consent confirmation, and transcript review. Use reviewer aliases. |
 | [check-trial.py](check-trial.py) | Check the packet locally before downloading or running a model. |
+| [run-trial.py](run-trial.py) | Check the completed packet, compare both models, and write the results. |
 
 ## Record and review
 
@@ -27,19 +28,27 @@ This trial covers **10 recordings from two Zomi speakers**. Start with slots
 
 ## Check and measure
 
-Run from this packet's folder:
+Extract the packet to a private working folder outside the Git repository.
+Run from the extracted folder:
 
 ```sh
 python check-trial.py
 ```
 
-Once all ten rows pass, use the installed Zomi Speech command:
+Once all ten rows pass, install the [Zomi Speech CLI](https://github.com/disciplesian/zomi-speech#install)
+in the same Python environment. Then run:
 
 ```sh
-zomi-speech export-data review.csv trial-benchmark
-zomi-speech validate trial-benchmark/heldout.csv > preflight.json
-zomi-speech compare trial-benchmark/heldout.csv --device cpu > trial-comparison.json
+python run-trial.py
 ```
+
+The runner checks the packet, exports the held-out references, and compares the
+300M and 1B models on CPU. It writes a transcript-free `trial-results/SUMMARY.md`
+with overall scores and read-aloud versus spontaneous results. Keep
+`preflight.json` and `comparison.json` private. They contain local paths, and
+the comparison also includes transcripts. The first run may download model
+checkpoints. Use `--device cuda:0` on a compatible GPU or `--output` for a
+separate results directory.
 
 Review errors with both speakers and note problems with instructions,
 recording quality, or filenames before assigning the other ten speaker slots.
