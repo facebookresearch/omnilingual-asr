@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record, review, benchmark, and train speech recognition for the Zomi language.">
+  <meta name="theme-color" content="#103f3a">
+  <title>Zomi Speech · Zomi Research Institute</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="./" aria-label="Zomi Speech home"><img src="assets/zri-logo.webp" alt="" width="38" height="38"> Zomi Speech</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/disciplesian/zomi-speech">GitHub ↗</a>
+        <a href="https://huggingface.co/ZomiLanguage">Hugging Face ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="start">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">ZOMI RESEARCH INSTITUTE</p>
+          <h1 id="title">Zomi Speech</h1>
+          <p>Turn Zomi recordings into searchable text. Help improve the model by recording, reviewing, or evaluating speech.</p>
+          <a class="button" href="#contribute">Start contributing <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure>
+          <img src="assets/zogam.webp" alt="Illustrated Zogam landscape with layered mountain ridges, morning mist and a hillside settlement" width="1300" height="433" fetchpriority="high">
+          <figcaption>Zogam · Landscape illustration</figcaption>
+        </figure>
+      </section>
+      <section aria-label="Project guides" class="guides">
+        <nav class="tab-list" aria-label="Guide sections">
+          <a href="#contribute">Contribute</a>
+          <a href="#benchmark">Benchmark</a>
+          <a href="#train">Train</a>
+        </nav>
+        <section id="contribute" class="panel">
+          <div class="panel-heading"><p class="eyebrow">FOR SPEAKERS & REVIEWERS</p><h2>Prepare a recording</h2><p>You can contribute from a phone. Record one clear clip, write exactly what you said, and give a reviewer the audio and transcript through your group’s private sharing channel.</p></div>
+          <div class="tasks">
+            <article><span aria-hidden="true">◉</span><h3>Record</h3><p>Choose a quiet room. Aim for 5–20 seconds of natural Zomi speech per clip.</p></article>
+            <article><span aria-hidden="true">Aa</span><h3>Transcribe</h3><p>Use Zomi spelling and keep what was actually spoken, including names and repeated words.</p></article>
+            <article><span aria-hidden="true">✓</span><h3>Review</h3><p>Listen again with a second speaker. Confirm consent for the intended use before marking a row approved.</p></article>
+          </div>
+          <form id="manifest-form">
+            <div><h3>Create a review CSV</h3><p>Select audio files to fill in their names. This page keeps the audio on your device.</p></div>
+            <label for="clips">Recording files</label>
+            <input type="file" id="clips" accept=".wav,.flac" multiple required>
+            <button class="button" type="submit">Download review CSV</button>
+            <p id="manifest-status" role="status"></p>
+          </form>
+          <p class="note">Keep the CSV beside its recordings. Fill in a consistent speaker ID, split, and reviewed transcript. Use a private ID in place of a speaker’s name. Leave the review status pending until a human reviewer confirms it.</p>
+          <a href="assets/review-template.csv" download>Download a blank CSV template</a>
+        </section>
+        <section id="benchmark" class="panel">
+          <div class="panel-heading"><p class="eyebrow">FOR EVALUATORS</p><h2>Measure how well it hears Zomi</h2><p>Build a first set of 50–100 clips with different speakers and recording conditions. Keep all benchmark speakers out of training and review each transcript while listening.</p></div>
+          <ol>
+            <li>Set <code>split</code> to <code>test</code> for every benchmark row. Mark a row <code>approved</code> after consent and transcript review.</li>
+            <li>Export and validate the benchmark. The fingerprint records the exact audio and references used.</li>
+            <li>Compare two models. Lower word and character error rates are better. Check the individual clips for recurring mistakes.</li>
+          </ol>
+          <div class="command"><pre><code>zomi-speech export-data reviewed.csv benchmark
+zomi-speech validate benchmark/heldout.csv
+zomi-speech compare benchmark/heldout.csv --device cpu &gt; comparison.json</code></pre><button type="button" data-copy>Copy</button></div>
+          <p class="note">The default 300M and 1B checkpoints download on first use. Warm the cache before comparing runtime. Reported time includes model loading and decoding.</p>
+        </section>
+        <section id="train" class="panel">
+          <div class="panel-heading"><p class="eyebrow">FOR FIRST-TIME TRAINERS</p><h2>Fine-tune your first model</h2><p>Run a baseline before training. Start with the default small CTC recipe on a CUDA system you control. The community review step comes before any model run.</p></div>
+          <figure class="diagram" tabindex="0"><img src="assets/training-steps.svg" width="960" height="215" alt="Training steps: record with consent, transcribe, review, split by speaker, fine-tune, evaluate on held-out audio."></figure>
+          <details open><summary>1. Install and check</summary><p>Install Git and Python. Follow the <a href="https://github.com/disciplesian/zomi-speech#install">matching PyTorch and fairseq2 setup</a> before running the commands.</p><div class="command"><pre><code>git clone https://github.com/disciplesian/zomi-speech.git
+cd zomi-speech
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+zomi-speech --help</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>2. Export your reviewed data</summary><p>Convert recordings to mono 16 kHz WAV or FLAC, and keep clips within 30 seconds. Assign each speaker to exactly one of train, dev, or test. Use test speakers only for the final evaluation.</p><div class="command"><pre><code>zomi-speech export-data reviewed.csv prepared</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>3. Run the starter recipe</summary><p>The export creates the asset card and recipe locally. Run this command from the repository root on your training machine.</p><div class="command"><pre><code>FAIRSEQ2_USER_ASSET_DIR="$PWD/prepared/assets" \
+  python -m workflows.recipes.wav2vec2.asr runs/zomi-first \
+  --config-file prepared/ctc-finetune.yaml</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>4. Review and report</summary><p>Run the same test recipe for the original CTC model and your checkpoint. Replace the step number with the one listed in your training run, then review errors with Zomi speakers.</p><div class="command"><pre><code>export FAIRSEQ2_USER_ASSET_DIR="$PWD/prepared/assets"
+python -m workflows.recipes.wav2vec2.asr.eval runs/zomi-base \
+  --config-file prepared/ctc-evaluate.yaml
+python -m workflows.recipes.wav2vec2.asr.eval runs/zomi-test \
+  --config-file prepared/ctc-evaluate.yaml \
+  --config model.name=checkpoint_step_1000 \
+  common.assets.prev_checkpoint_dir="$PWD/runs/zomi-first/checkpoints"</code></pre><button type="button" data-copy>Copy</button></div></details>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>Zomi Research Institute</strong><span>Preserving the Past, Empowering the Future</span><a href="https://zomiresearch.org">zomiresearch.org ↗</a></div></footer>
+</body>
+</html>

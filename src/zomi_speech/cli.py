@@ -1,16 +1,19 @@
-"""Run Tedim Zomi speech recognition and evaluate its output."""
+"""Run Zomi speech recognition and evaluate its output."""
 
 import argparse
 import csv
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Sequence
 
 from zomi_speech.benchmark import audio_file, read_manifest, score
 from zomi_speech.preflight import audit_manifest
+from zomi_speech.training import export_training
 
-LANGUAGE = "ctd_Latn"
+LANGUAGE = "Zomi"
+MODEL_LANGUAGE_ID = "ctd_Latn"
 DEFAULT_MODEL = "omniASR_LLM_300M_v2"
 MODEL_CARDS = tuple(
     f"omniASR_LLM_{variant}{size}_v2"
@@ -27,7 +30,7 @@ def _positive_int(value: str) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Tedim Zomi speech recognition")
+    parser = argparse.ArgumentParser(description="Zomi speech recognition")
     options = argparse.ArgumentParser(add_help=False)
     options.add_argument("--model", choices=MODEL_CARDS, default=DEFAULT_MODEL)
     options.add_argument("--device", help="PyTorch device, for example cpu or cuda:0")
@@ -51,6 +54,23 @@ def _parser() -> argparse.ArgumentParser:
     )
     validate.add_argument("manifest", type=Path)
     validate.add_argument("--model", choices=MODEL_CARDS, default=DEFAULT_MODEL)
+    export = commands.add_parser(
+        "export-data", help="export reviewed data with speaker-disjoint splits"
+    )
+    export.add_argument("manifest", type=Path)
+    export.add_argument("output", type=Path)
+    compare = commands.add_parser(
+        "compare", help="compare checkpoints on the same reviewed recordings"
+    )
+    compare.add_argument("manifest", type=Path)
+    compare.add_argument(
+        "--models",
+        choices=MODEL_CARDS,
+        nargs="+",
+        default=[DEFAULT_MODEL, "omniASR_LLM_1B_v2"],
+    )
+    compare.add_argument("--device")
+    compare.add_argument("--batch-size", type=_positive_int, default=1)
     return parser
 
 
@@ -62,14 +82,69 @@ def _transcribe(paths: list[Path], args: argparse.Namespace) -> list[str]:
         model_card=args.model, device=args.device, mmap=True
     )
     return pipeline.transcribe(
-        paths, lang=[LANGUAGE] * len(paths), batch_size=args.batch_size
+        paths, lang=[MODEL_LANGUAGE_ID] * len(paths), batch_size=args.batch_size
     )
+
+
+def _compare(args: argparse.Namespace) -> dict[str, object]:
+    from omnilingual_asr.models.inference.pipeline import MAX_ALLOWED_AUDIO_SEC
+
+    if len(set(args.models)) != len(args.models) or len(args.models) < 2:
+        raise ValueError("Select at least two distinct checkpoints")
+    references = read_manifest(args.manifest)
+    duration_limit = (
+        None
+        if all("_Unlimited_" in model for model in args.models)
+        else MAX_ALLOWED_AUDIO_SEC
+    )
+    audit = audit_manifest(references, max_seconds=duration_limit)
+    paths = [reference.audio for reference in references]
+    expected = [reference.text for reference in references]
+    runs = []
+    for model in args.models:
+        start = time.perf_counter()
+        transcripts = _transcribe(
+            paths, argparse.Namespace(**{**vars(args), "model": model})
+        )
+        elapsed = time.perf_counter() - start
+        metrics = score(expected, transcripts)
+        clips = [
+            {
+                "audio": str(path),
+                "reference": reference,
+                "transcript": transcript,
+                **score([reference], [transcript]),
+            }
+            for path, reference, transcript in zip(paths, expected, transcripts)
+        ]
+        runs.append(
+            {
+                "model": model,
+                "elapsed_seconds": round(elapsed, 3),
+                "metrics": metrics,
+                "clips": clips,
+            }
+        )
+    return {
+        "language": LANGUAGE,
+        "fingerprint": audit["fingerprint"],
+        "audio_seconds": audit["total_seconds"],
+        "recordings": len(paths),
+        "runs": runs,
+    }
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command and return its process exit code."""
     args = _parser().parse_args(argv)
     try:
+        if args.command == "export-data":
+            export_report = export_training(args.manifest, args.output)
+            print(json.dumps(export_report, indent=2))
+            return 0
+        if args.command == "compare":
+            print(json.dumps(_compare(args), ensure_ascii=False, indent=2))
+            return 0
         if args.command == "prepare":
             paths = [audio_file(path).resolve() for path in args.audio]
             if len(paths) != len(set(paths)):

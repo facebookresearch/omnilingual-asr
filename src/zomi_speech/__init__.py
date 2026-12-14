@@ -1,1 +1,1 @@
-"""Tedim Zomi transcription and evaluation with Omnilingual ASR."""
+"""Zomi transcription and evaluation with Omnilingual ASR."""
