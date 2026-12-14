@@ -67,6 +67,9 @@ dependencies = [
     "types-setuptools~=75.8",
   ]
 
+[project.scripts]
+zomi-speech = "zomi_speech.cli:main"
+
 [project.entry-points."fairseq2.extension"]
 setup = "omnilingual_asr:setup_fairseq2_extension"
 

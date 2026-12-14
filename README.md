@@ -1,9 +1,77 @@
+# Zomi Speech
+
+Zomi Speech is a Zomi Research Institute project for Tedim Zomi speech-to-text.
+It uses Meta's Omnilingual ASR checkpoints with the Tedim Zomi Latin-script
+language code `ctd_Latn`.
+
+## Transcribe a recording
+
+Use a Python environment compatible with the project's
+[PyTorch and fairseq2 dependencies](#installation). Install this repository to
+get the Zomi command.
+
+```sh
+python -m pip install -e .
+zomi-speech transcribe recording.wav
+```
+
+The command accepts WAV and FLAC files and emits one JSON object per recording.
+First use downloads the selected upstream checkpoint. Inference runs locally.
+The default language-conditioned checkpoint, `omniASR_LLM_300M_v2`, takes about
+6.1 GiB of disk space. Start with clips of 30 seconds or less. For a longer
+recording, select an Unlimited checkpoint and allow for increased processing time.
+
+```sh
+zomi-speech transcribe interview.flac --model omniASR_LLM_Unlimited_300M_v2
+```
+
+On Linux with a CPU-only environment, install matching PyTorch and torchaudio
+builds before installing Zomi Speech. The following pair is compatible with
+fairseq2 0.6. Install `libsndfile1` through your system package manager when
+needed. Building KenLM from source also requires a working C++ compiler.
+
+```sh
+python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+  torch==2.8.0 torchaudio==2.8.0
+python -m pip install -e .
+zomi-speech transcribe recording.wav --device cpu
+```
+
+## Evaluate accuracy
+
+Create a UTF-8 CSV with an `audio` path and a human-reviewed `reference`
+transcript for every recording. Paths are resolved relative to the CSV.
+Keep private recordings and transcripts outside this public repository.
+
+```csv
+audio,reference
+clips/example.wav,Lungdam ing.
+```
+
+```sh
+zomi-speech evaluate heldout.csv > evaluation.json
+```
+
+Use recordings held out from any fine-tuning. The JSON report records the
+checkpoint, references, transcripts, and corpus-level word and character error
+rates (WER and CER). Rates are fractions formed from total edit counts divided by
+total reference units. Scoring case-folds and normalizes Unicode to NFC,
+preserves punctuation, and excludes whitespace from character counts. Use the
+same held-out recordings and scoring method when comparing checkpoints.
+
+The upstream [per-language results](./per_language_results_table_7B_llm_asr.csv)
+list 43.4 training hours and 1.9% CER for `ctd_Latn` on the reported 7B LLM
+benchmark. ZRI's local recordings and the default 300M checkpoint need their own
+evaluation.
+
+---
+
 <div align="center">
   <img src="./omniASR_header.jpg" alt="Header image with a collage of on-the-ground photos from the transcription gathering efforts in Pakistan and Liberia." width="100%" />
   <p><i>Photographs captured during corpus creation efforts in Pakistan and Liberia.</i></p>
 </div>
 
-# Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages
+## Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages
 
 Omnilingual ASR is an open-source speech recognition system supporting over 1,600 languages — including hundreds never previously covered by any ASR technology. Designed for broad accessibility, it enables new languages to be added with just a few paired examples without requiring specialized expertise or large datasets. By combining scalable zero-shot learning with a flexible model family, Omnilingual ASR aims to make speech technology more inclusive and adaptable for communities and researchers worldwide.
 

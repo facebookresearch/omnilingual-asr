@@ -29,7 +29,7 @@ The audio data is optionally decoded (`.wav/.flac`), resampled to 16kHz, convert
 
 > [!TIP]
 > The models were mostly trained on audio durations of 30 seconds or less. Therefore, we do not recommend transcribing sequences longer than 30 seconds in a single sample.
-> **⚠️ Important:** Currently only audio files shorter than 40 seconds are accepted for inference!
+> Standard CTC and LLM checkpoints limit input to 40 seconds. Use an Unlimited LLM checkpoint for longer recordings.
 
 > [!TIP]
 > We recommend keeping this preprocessing pipeline similar when integrating the model in downstream applications.
@@ -79,7 +79,7 @@ The language codes can be found in [lang_ids.py](/src/omnilingual_asr/models/wav
 ```python
 from omnilingual_asr.models.inference.pipeline import ASRInferencePipeline
 
-pipeline = Wav2Vec2InferencePipeline(model_card="omniASR_LLM_Unlimited_1B_v2")
+pipeline = ASRInferencePipeline(model_card="omniASR_LLM_Unlimited_1B_v2")
 
 audio_files = ["/path/to/russian_audio.wav", "/path/to/english_audio.flac", "/path/to/german_audio.wav"]
 
