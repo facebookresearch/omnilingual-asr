@@ -282,11 +282,14 @@ def binary_to_list_int8(binary_array: pa.Array | pa.ChunkedArray) -> pa.Array:
         offset : offset + len(binary_array) + 1
     ]
 
-    data_np = np.frombuffer(data, dtype="int8")[offsets_np[0] :]  # type: ignore
-    offsets_np -= offsets_np[0]
-    values_array = pa.array(data_np, type=pa.int8())
+    start, stop = int(offsets_np[0]), int(offsets_np[-1])
+    data_np = np.frombuffer(data, dtype="int8")[start:stop]  # type: ignore
+    # Sliced Arrow arrays share their offsets with the parent array.
+    if start:
+        offsets_np = offsets_np - start
 
-    list_array = pa.ListArray.from_arrays(
-        offsets_np, values_array, mask=binary_array.is_null()
+    offsets_array = pa.array(offsets_np, type=pa.int32())
+    values_array = pa.array(data_np, type=pa.int8())
+    return pa.ListArray.from_arrays(
+        offsets_array, values_array, mask=binary_array.is_null()
     )
-    return list_array

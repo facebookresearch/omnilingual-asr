@@ -156,6 +156,7 @@ class ASRInferencePipeline:
         device: str | None | torch.device = None,
         dtype: torch.dtype = torch.bfloat16,
         beam_search_config: Wav2Vec2LlamaBeamSearchConfig | None = None,
+        mmap: bool = False,
     ) -> None:
         """
         Initialize the inference pipeline.
@@ -168,6 +169,7 @@ class ASRInferencePipeline:
             tokenizer: Pre-loaded Tokenizer instance (mutually exclusive with model_card)
             device: Device to run inference on
             dtype: Data type for model inference
+            mmap: Memory-map the model checkpoint during loading.
             beam_search_config: Optional beam search configuration
 
         Raises:
@@ -198,7 +200,9 @@ class ASRInferencePipeline:
         if model_card is not None:
             # Load from model card (original behavior)
             log.info(f"Loading model from model card: {model_card}")
-            self.model = load_model(model_card, device=self.device, dtype=self.dtype)
+            self.model = load_model(
+                model_card, device=self.device, dtype=self.dtype, mmap=mmap
+            )
 
             # Load tokenizer from model card
             log.info(f"Loading tokenizer from model card: {model_card}")
