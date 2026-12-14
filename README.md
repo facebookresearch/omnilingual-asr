@@ -41,8 +41,16 @@ zomi-speech transcribe recording.wav --device cpu
 ## Evaluate accuracy
 
 Create a UTF-8 CSV with an `audio` path and a human-reviewed `reference`
-transcript for every recording. Paths are resolved relative to the CSV.
+transcript for every recording. The `prepare` command writes absolute paths
+and blank references. You can also write paths relative to the CSV.
 Keep private recordings and transcripts outside this public repository.
+
+```sh
+zomi-speech prepare clips/*.wav > heldout.csv
+```
+
+Fill in or review the verbatim Tedim Zomi transcript for each row before
+validating the manifest.
 
 ```csv
 audio,reference
@@ -50,8 +58,16 @@ clips/example.wav,Lungdam ing.
 ```
 
 ```sh
+zomi-speech validate heldout.csv > preflight.json
 zomi-speech evaluate heldout.csv > evaluation.json
 ```
+
+Validation decodes each recording and catches exact duplicate audio files,
+blank references, and recordings above the selected checkpoint's duration
+limit. It runs without loading model weights. Use the same `--model` option
+for both commands. The validation fingerprint identifies the ordered audio
+bytes and reference text independently of file paths. Keep it with the scores
+when comparing runs.
 
 Use recordings held out from any fine-tuning. The JSON report records the
 checkpoint, references, transcripts, and corpus-level word and character error

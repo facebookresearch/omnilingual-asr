@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Sequence
 
 from zomi_speech.benchmark import audio_file, read_manifest, score
+from zomi_speech.preflight import audit_manifest
 
 LANGUAGE = "ctd_Latn"
 DEFAULT_MODEL = "omniASR_LLM_300M_v2"
@@ -41,6 +42,15 @@ def _parser() -> argparse.ArgumentParser:
         "evaluate", parents=[options], help="score recordings against a reference CSV"
     )
     evaluate.add_argument("manifest", type=Path)
+    prepare = commands.add_parser(
+        "prepare", help="write a CSV with blank references for human transcription"
+    )
+    prepare.add_argument("audio", type=Path, nargs="+")
+    validate = commands.add_parser(
+        "validate", help="check a reference CSV and audio before running a checkpoint"
+    )
+    validate.add_argument("manifest", type=Path)
+    validate.add_argument("--model", choices=MODEL_CARDS, default=DEFAULT_MODEL)
     return parser
 
 
@@ -60,6 +70,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the command and return its process exit code."""
     args = _parser().parse_args(argv)
     try:
+        if args.command == "prepare":
+            paths = [audio_file(path).resolve() for path in args.audio]
+            if len(paths) != len(set(paths)):
+                raise ValueError(
+                    "Remove repeated recording paths before preparing a CSV"
+                )
+            writer = csv.writer(sys.stdout, lineterminator="\n")
+            writer.writerow(("audio", "reference"))
+            writer.writerows((str(path), "") for path in paths)
+            return 0
+        if args.command == "validate":
+            from omnilingual_asr.models.inference.pipeline import MAX_ALLOWED_AUDIO_SEC
+
+            max_seconds = None if "_Unlimited_" in args.model else MAX_ALLOWED_AUDIO_SEC
+            audit = audit_manifest(
+                read_manifest(args.manifest), max_seconds=max_seconds
+            )
+            print(
+                json.dumps({"model": args.model, **audit}, ensure_ascii=False, indent=2)
+            )
+            return 0
         references = (
             read_manifest(args.manifest) if args.command == "evaluate" else None
         )

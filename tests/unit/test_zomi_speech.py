@@ -94,6 +94,65 @@ class TestZomiSpeech(unittest.TestCase):
         self.assertIn("unexpected number", self.stderr.getvalue())
         self.assertEqual(self.stdout.getvalue(), "")
 
+    def test_prepare_writes_blank_reference_and_csv_escapes_audio_path(self) -> None:
+        recording = self.recording.rename(self.root / "clip,01.wav")
+        result = self.run_cli("prepare", str(recording))
+        self.assertEqual(result, 0)
+        self.assertEqual(
+            list(csv.reader(io.StringIO(self.stdout.getvalue()))),
+            [["audio", "reference"], [str(recording), ""]],
+        )
+
+    def test_validate_rejects_identical_audio_under_different_paths(self) -> None:
+        (self.root / "copy.wav").write_bytes(self.recording.read_bytes())
+        manifest = self.root / "heldout.csv"
+        manifest.write_text("audio,reference\na.wav,A\ncopy.wav,B\n", encoding="utf-8")
+        result = self.run_cli("validate", str(manifest))
+        self.assertEqual(result, 1)
+        self.assertIn("audio is identical", self.stderr.getvalue())
+        self.assertEqual(self.stdout.getvalue(), "")
+
+    def test_validate_rejects_corrupt_recording(self) -> None:
+        self.recording.write_bytes(b"invalid WAV")
+        manifest = self.root / "heldout.csv"
+        manifest.write_text("audio,reference\na.wav,A\n", encoding="utf-8")
+        self.assertEqual(self.run_cli("validate", str(manifest)), 1)
+        self.assertIn("could not decode audio", self.stderr.getvalue())
+
+    def test_validate_fingerprints_content_independently_of_recording_name(
+        self,
+    ) -> None:
+        manifest = self.root / "heldout.csv"
+        manifest.write_text("audio,reference\na.wav,A\n", encoding="utf-8")
+        with patch("zomi_speech.cli._transcribe") as run:
+            self.assertEqual(self.run_cli("validate", str(manifest)), 0)
+            run.assert_not_called()
+        report = json.loads(self.stdout.getvalue())
+        self.assertEqual(report["total_seconds"], 0.01)
+        self.assertEqual(report["clips"][0]["sample_rate"], 16000)
+        self.assertTrue(report["fingerprint"].startswith("sha256:"))
+        self.recording.rename(self.root / "renamed.wav")
+        manifest.write_text("audio,reference\nrenamed.wav,A\n", encoding="utf-8")
+        self.stdout = io.StringIO()
+        self.assertEqual(self.run_cli("validate", str(manifest)), 0)
+        self.assertEqual(
+            json.loads(self.stdout.getvalue())["fingerprint"], report["fingerprint"]
+        )
+
+    def test_validate_checks_model_duration_limit(self) -> None:
+        with wave.open(str(self.recording), "wb") as wav_file:
+            wav_file.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+            wav_file.writeframes(b"\0\0" * (41 * 16000))
+        manifest = self.root / "heldout.csv"
+        manifest.write_text("audio,reference\na.wav,A\n", encoding="utf-8")
+        self.assertEqual(self.run_cli("validate", str(manifest)), 1)
+        self.assertIn("exceeds the 40s model limit", self.stderr.getvalue())
+        unlimited = "omniASR_LLM_Unlimited_300M_v2"
+        self.assertEqual(
+            self.run_cli("validate", str(manifest), "--model", unlimited), 0
+        )
+        self.assertEqual(json.loads(self.stdout.getvalue())["total_seconds"], 41.0)
+
     def test_score_aggregates_errors_and_normalizes_unicode(self) -> None:
         metrics = score(["A b c", "é   d"], ["a x c", "e\u0301\nd extra"])
         self.assertEqual(metrics["word_errors"], 2)
