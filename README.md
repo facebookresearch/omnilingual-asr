@@ -1,9 +1,94 @@
+# Zomi Speech
+
+Zomi Speech is a Zomi Research Institute project for Tedim Zomi speech-to-text.
+It uses Meta's Omnilingual ASR checkpoints with the Tedim Zomi Latin-script
+language code `ctd_Latn`.
+
+## Transcribe a recording
+
+Use a Python environment compatible with the project's
+[PyTorch and fairseq2 dependencies](#installation). Install this repository to
+get the Zomi command.
+
+```sh
+python -m pip install -e .
+zomi-speech transcribe recording.wav
+```
+
+The command accepts WAV and FLAC files and emits one JSON object per recording.
+First use downloads the selected upstream checkpoint. Inference runs locally.
+The default language-conditioned checkpoint, `omniASR_LLM_300M_v2`, takes about
+6.1 GiB of disk space. Start with clips of 30 seconds or less. For a longer
+recording, select an Unlimited checkpoint and allow for increased processing time.
+
+```sh
+zomi-speech transcribe interview.flac --model omniASR_LLM_Unlimited_300M_v2
+```
+
+On x86-64 Linux with a CPU-only environment, install matching CPU builds of
+PyTorch, torchaudio, and fairseq2's native extension. Install `libsndfile1`
+through your system package manager when needed. Building KenLM from source
+requires a working C++ compiler.
+
+```sh
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+  torch==2.8.0+cpu torchaudio==2.8.0+cpu
+python -m pip install --extra-index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu \
+  'fairseq2n==0.6+cpu' -e .
+zomi-speech transcribe recording.wav --device cpu
+```
+
+## Evaluate accuracy
+
+Create a UTF-8 CSV with an `audio` path and a human-reviewed `reference`
+transcript for every recording. The `prepare` command writes absolute paths
+and blank references. You can also write paths relative to the CSV.
+Keep private recordings and transcripts outside this public repository.
+
+```sh
+zomi-speech prepare clips/*.wav > heldout.csv
+```
+
+Fill in or review the verbatim Tedim Zomi transcript for each row before
+validating the manifest.
+
+```csv
+audio,reference
+clips/example.wav,Lungdam ing.
+```
+
+```sh
+zomi-speech validate heldout.csv > preflight.json
+zomi-speech evaluate heldout.csv > evaluation.json
+```
+
+Validation decodes each recording and catches exact duplicate audio files,
+blank references, and recordings above the selected checkpoint's duration
+limit. It runs without loading model weights. Use the same `--model` option
+for both commands. The validation fingerprint identifies the ordered audio
+bytes and reference text independently of file paths. Keep it with the scores
+when comparing runs.
+
+Use recordings held out from any fine-tuning. The JSON report records the
+checkpoint, references, transcripts, and corpus-level word and character error
+rates (WER and CER). Rates are fractions formed from total edit counts divided by
+total reference units. Scoring case-folds and normalizes Unicode to NFC,
+preserves punctuation, and excludes whitespace from character counts. Use the
+same held-out recordings and scoring method when comparing checkpoints.
+
+The upstream [per-language results](./per_language_results_table_7B_llm_asr.csv)
+list 43.4 training hours and 1.9% CER for `ctd_Latn` on the reported 7B LLM
+benchmark. ZRI's local recordings and the default 300M checkpoint need their own
+evaluation.
+
+---
+
 <div align="center">
   <img src="./omniASR_header.jpg" alt="Header image with a collage of on-the-ground photos from the transcription gathering efforts in Pakistan and Liberia." width="100%" />
   <p><i>Photographs captured during corpus creation efforts in Pakistan and Liberia.</i></p>
 </div>
 
-# Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages
+## Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages
 
 Omnilingual ASR is an open-source speech recognition system supporting over 1,600 languages — including hundreds never previously covered by any ASR technology. Designed for broad accessibility, it enables new languages to be added with just a few paired examples without requiring specialized expertise or large datasets. By combining scalable zero-shot learning with a flexible model family, Omnilingual ASR aims to make speech technology more inclusive and adaptable for communities and researchers worldwide.
 

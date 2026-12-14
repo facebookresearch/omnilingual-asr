@@ -13,7 +13,7 @@ on:
 jobs:
   lint:
     name: Lint
-    runs-on: 32-core-ubuntu
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
@@ -28,17 +28,18 @@ jobs:
           submodules: recursive
       - uses: actions/setup-python@v5
         with:
-            python-version: '3.10'
+            python-version: '3.12'
       - name: Install PyTorch
         run: |
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu\
-            torch==2.5.1
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            torch==2.8.0+cpu torchaudio==2.8.0+cpu
       - name: Install omnilingual_asr
         id: install_package
         run: |
-          sudo apt-get install libsndfile1
-          python -m pip install --extra-index-url https://fair.pkg.atmeta.com/fairseq2/whl/nightly/pt2.5.1/cpu 'fairseq2[arrow]'
-          python -m pip install -e .[dev]
+          sudo apt-get update
+          sudo apt-get install -y libsndfile1
+          python -m pip install --extra-index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu \
+            'fairseq2n==0.6+cpu' -e '.[dev]'
 
       - name: Run isort
         if: success() || (failure() && steps.install_package.outcome == 'success')
@@ -80,4 +81,4 @@ jobs:
       - name: Run pytest
         if: success() || (failure() && steps.install_package.outcome == 'success')
         run: |
-            pytest
+            python -m pytest
