@@ -1,6 +1,6 @@
 # Zomi Speech
 
-Zomi Speech is a Zomi Research Institute project for Tedim Zomi speech-to-text.
+Zomi Speech is a Zomi Research Institute project for Zomi speech-to-text.
 It uses Meta's Omnilingual ASR checkpoints with the Tedim Zomi Latin-script
 language code `ctd_Latn`.
 
