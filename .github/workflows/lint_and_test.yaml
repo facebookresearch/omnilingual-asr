@@ -8,6 +8,8 @@ name: Lint and Test
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -23,7 +25,7 @@ jobs:
           echo "=== Disk usage overview ==="
           df -h
       - name: Check-out the repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: recursive
       - uses: actions/setup-python@v5
@@ -82,3 +84,4 @@ jobs:
         if: success() || (failure() && steps.install_package.outcome == 'success')
         run: |
             python -m pytest
+            node --check docs/site.js

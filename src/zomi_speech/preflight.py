@@ -11,6 +11,7 @@ class Recording(TypedDict):
     audio: str
     seconds: float
     sample_rate: int
+    channels: int
 
 
 class ManifestAudit(TypedDict):
@@ -65,6 +66,9 @@ def audit_manifest(
                 "audio": str(path),
                 "seconds": round(duration, 6),
                 "sample_rate": sample_rate,
+                "channels": (
+                    decoded["waveform"].size(1) if decoded["waveform"].ndim == 2 else 1
+                ),
             }
         )
     return {

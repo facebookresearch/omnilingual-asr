@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="215" viewBox="0 0 960 215" role="img" aria-labelledby="title">
+  <title id="title">From Zomi recordings to a tested speech model</title>
+  <rect width="960" height="215" rx="20" fill="#edf4ec"/>
+  <g stroke="#49776a" stroke-width="2" fill="none">
+    <path d="M143 92h36m-7-7 7 7-7 7m118-7h36m-7-7 7 7-7 7m118-7h36m-7-7 7 7-7 7m118-7h36m-7-7 7 7-7 7m118-7h36m-7-7 7 7-7 7"/>
+  </g>
+  <g fill="#16483d"><circle cx="96" cy="92" r="38"/><circle cx="243" cy="92" r="38"/><circle cx="390" cy="92" r="38"/><circle cx="537" cy="92" r="38"/><circle cx="684" cy="92" r="38"/><circle cx="831" cy="92" r="38"/></g>
+  <g stroke="#ffcc81" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 93v-3m8-8v20m8-26v32m8-26v20m8-12v4M232 104l11-26 11 26m-18-8h14m129-5 8 8 14-16m136 4v-9m-14 26v-10h28v10m-14-17v7m136-12h22m-22 10h22m-22 10h22m-15-23v6m9 4v6m-12 4v6m144-2V82m0 21h24m-17-5v-7m7 7V86m7 12V80"/>
+  </g>
+  <g fill="#16332e" font-family="system-ui,sans-serif" font-weight="700" font-size="21" text-anchor="middle"><text x="96" y="159">Record</text><text x="243" y="159">Transcribe</text><text x="390" y="159">Review</text><text x="537" y="159">Split</text><text x="684" y="159">Fine-tune</text><text x="831" y="159">Evaluate</text></g>
+  <g fill="#405c53" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle"><text x="96" y="183">With consent</text><text x="243" y="183">Verbatim Zomi</text><text x="390" y="183">Listen again</text><text x="537" y="183">By speaker</text><text x="684" y="183">Train + dev</text><text x="831" y="183">Held-out test</text></g>
+</svg>
