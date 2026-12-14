@@ -23,7 +23,7 @@ A Zomi Research Institute guide to contributing, evaluating, and training Zomi
 speech recognition.
 
 [Source repository](https://github.com/disciplesian/zomi-speech) ·
-[Download the synced project source](downloads/zomi-speech-source.zip)
+[Download the synced project source](zomi-speech-source.zip)
 """
 
 
@@ -39,14 +39,12 @@ def main() -> None:
     with TemporaryDirectory() as folder:
         staging = Path(folder) / "guide"
         copytree(repository / "docs", staging)
-        downloads = staging / "downloads"
-        downloads.mkdir()
         subprocess.run(
             [
                 "git",
                 "archive",
                 "--format=zip",
-                f"--output={downloads / 'zomi-speech-source.zip'}",
+                f"--output={staging / 'zomi-speech-source.zip'}",
                 "HEAD",
             ],
             cwd=repository,

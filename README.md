@@ -4,7 +4,7 @@
 
 **Zomi speech-to-text · Zomi Research Institute**
 
-[Start here](#start-here) · [Contribute a recording](#contribute) · [Measure accuracy](#benchmark) · [Fine-tune a model](#train) · [Hugging Face](https://huggingface.co/ZomiLanguage)
+[Open the live guide](https://huggingface.co/spaces/ZomiLanguage/zomi-speech) · [Start here](#start-here) · [Contribute a recording](#contribute) · [Measure accuracy](#benchmark) · [Fine-tune a model](#train) · [Hugging Face](https://huggingface.co/ZomiLanguage)
 
 Zomi Speech uses Meta’s [Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) to transcribe the Zomi language. Community members can record and review clips. Evaluators and trainers can run the same local workflow with those reviewed recordings.
 
@@ -17,7 +17,7 @@ Zomi Speech uses Meta’s [Omnilingual ASR](https://github.com/facebookresearch/
 | 📊 **Compare models** | [Benchmark guide](#benchmark) |
 | 🛠️ **Fine-tune a model** | [Training guide](#train) |
 
-The visual guide and browser-based review CSV builder are in [the homepage](docs/index.html). To run the website locally from the repository root, use `python -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000).
+Use the [live guide](https://huggingface.co/spaces/ZomiLanguage/zomi-speech) for the visual walkthrough and browser-based review CSV builder. The [homepage source](docs/index.html) is in this repository. To run the website locally from the repository root, use `python -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000).
 
 ## Contribute
 
