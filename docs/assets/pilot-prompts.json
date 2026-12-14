@@ -1,0 +1,482 @@
+[
+  {
+    "clip_id": "pilot-s01-01",
+    "speaker_slot": "pilot-s01",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "greetings",
+    "prompt": "Zingsang ciangin ka lawmte tawh ka kihou hi."
+  },
+  {
+    "clip_id": "pilot-s01-02",
+    "speaker_slot": "pilot-s01",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "routine",
+    "prompt": "An ka nekhit ciangin ka khualzin ding hi."
+  },
+  {
+    "clip_id": "pilot-s01-03",
+    "speaker_slot": "pilot-s01",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "weather",
+    "prompt": "Tuni-in huih a nung a, khua a vot hi."
+  },
+  {
+    "clip_id": "pilot-s01-04",
+    "speaker_slot": "pilot-s01",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "routine",
+    "prompt": "Tell us one thing you usually do after waking up."
+  },
+  {
+    "clip_id": "pilot-s01-05",
+    "speaker_slot": "pilot-s01",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "routine",
+    "prompt": "Describe what you did before recording this clip."
+  },
+  {
+    "clip_id": "pilot-s02-01",
+    "speaker_slot": "pilot-s02",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "family",
+    "prompt": "Ka innkuan tawh an ka nekhawm uh hi."
+  },
+  {
+    "clip_id": "pilot-s02-02",
+    "speaker_slot": "pilot-s02",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "travel",
+    "prompt": "Zing ciangin ka lawmte tawh khua dang ka pai ding hi."
+  },
+  {
+    "clip_id": "pilot-s02-03",
+    "speaker_slot": "pilot-s02",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "directions",
+    "prompt": "Lam a thei kei leh mi khat ka dong ding hi."
+  },
+  {
+    "clip_id": "pilot-s02-04",
+    "speaker_slot": "pilot-s02",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "food",
+    "prompt": "Describe how you prepare a food you enjoy."
+  },
+  {
+    "clip_id": "pilot-s02-05",
+    "speaker_slot": "pilot-s02",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "food",
+    "prompt": "Tell us what you ate for a recent meal."
+  },
+  {
+    "clip_id": "pilot-s03-01",
+    "speaker_slot": "pilot-s03",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "food",
+    "prompt": "Ka nu in an hong huan a, ka pa in tui hong puak hi."
+  },
+  {
+    "clip_id": "pilot-s03-02",
+    "speaker_slot": "pilot-s03",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "market",
+    "prompt": "Keimah in sa leh singthei ka lei hi."
+  },
+  {
+    "clip_id": "pilot-s03-03",
+    "speaker_slot": "pilot-s03",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "work",
+    "prompt": "Tuni-in ka nasep ka zo taktak hi."
+  },
+  {
+    "clip_id": "pilot-s03-04",
+    "speaker_slot": "pilot-s03",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "directions",
+    "prompt": "Explain how to get from one familiar public place to another without giving an address."
+  },
+  {
+    "clip_id": "pilot-s03-05",
+    "speaker_slot": "pilot-s03",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "travel",
+    "prompt": "Describe something you would pack for a short trip and explain why."
+  },
+  {
+    "clip_id": "pilot-s04-01",
+    "speaker_slot": "pilot-s04",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "time",
+    "prompt": "Zing nai sagih ciangin ka inn pan ka paikhia ding hi."
+  },
+  {
+    "clip_id": "pilot-s04-02",
+    "speaker_slot": "pilot-s04",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "school",
+    "prompt": "Sang naupangte in laisim uh hi."
+  },
+  {
+    "clip_id": "pilot-s04-03",
+    "speaker_slot": "pilot-s04",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "technology",
+    "prompt": "Ka lawmpa kiangah lai tomno ka khak hi."
+  },
+  {
+    "clip_id": "pilot-s04-04",
+    "speaker_slot": "pilot-s04",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "weather",
+    "prompt": "Describe today’s weather in a sentence or two."
+  },
+  {
+    "clip_id": "pilot-s04-05",
+    "speaker_slot": "pilot-s04",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "weather",
+    "prompt": "Explain what you usually do when it rains."
+  },
+  {
+    "clip_id": "pilot-s05-01",
+    "speaker_slot": "pilot-s05",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "numbers",
+    "prompt": "Ka khut sungah sum tawmno ka nei hi."
+  },
+  {
+    "clip_id": "pilot-s05-02",
+    "speaker_slot": "pilot-s05",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "numbers",
+    "prompt": "Naupang thum in laibu nih a sim uh hi."
+  },
+  {
+    "clip_id": "pilot-s05-03",
+    "speaker_slot": "pilot-s05",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "food",
+    "prompt": "Nek ding an tawmno leh dawn ding tui hong pia in."
+  },
+  {
+    "clip_id": "pilot-s05-04",
+    "speaker_slot": "pilot-s05",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "family",
+    "prompt": "Describe an activity your family enjoys without using anyone’s name."
+  },
+  {
+    "clip_id": "pilot-s05-05",
+    "speaker_slot": "pilot-s05",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "home",
+    "prompt": "Describe a familiar room without identifying where you live."
+  },
+  {
+    "clip_id": "pilot-s06-01",
+    "speaker_slot": "pilot-s06",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "weather",
+    "prompt": "Guah a zuat manin kong khak in."
+  },
+  {
+    "clip_id": "pilot-s06-02",
+    "speaker_slot": "pilot-s06",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "request",
+    "prompt": "Hiai laibu ka sin dingin hong pia thei ding hiam?"
+  },
+  {
+    "clip_id": "pilot-s06-03",
+    "speaker_slot": "pilot-s06",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "question",
+    "prompt": "Na inn ah bang hun ciangin na ciah ding hiam?"
+  },
+  {
+    "clip_id": "pilot-s06-04",
+    "speaker_slot": "pilot-s06",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "school",
+    "prompt": "Describe something you enjoyed learning."
+  },
+  {
+    "clip_id": "pilot-s06-05",
+    "speaker_slot": "pilot-s06",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "work",
+    "prompt": "Explain a simple task you do regularly without naming a workplace."
+  },
+  {
+    "clip_id": "pilot-s07-01",
+    "speaker_slot": "pilot-s07",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "question",
+    "prompt": "Na unau tawh tua mun ah na pai ngei hiam?"
+  },
+  {
+    "clip_id": "pilot-s07-02",
+    "speaker_slot": "pilot-s07",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "negation",
+    "prompt": "Tuni-in ka pai thei nai kei hi."
+  },
+  {
+    "clip_id": "pilot-s07-03",
+    "speaker_slot": "pilot-s07",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "routine",
+    "prompt": "Ka khut ka sil khit ciangin an ka ne hi."
+  },
+  {
+    "clip_id": "pilot-s07-04",
+    "speaker_slot": "pilot-s07",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "market",
+    "prompt": "Tell us how you choose a fruit or vegetable at the market."
+  },
+  {
+    "clip_id": "pilot-s07-05",
+    "speaker_slot": "pilot-s07",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "market",
+    "prompt": "Describe a recent shopping trip without sharing personal details."
+  },
+  {
+    "clip_id": "pilot-s08-01",
+    "speaker_slot": "pilot-s08",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "travel",
+    "prompt": "Lam sau ka pai khit ciangin ka tawlnga hi."
+  },
+  {
+    "clip_id": "pilot-s08-02",
+    "speaker_slot": "pilot-s08",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "animals",
+    "prompt": "Ka ui in kong geiah hong ngak hi."
+  },
+  {
+    "clip_id": "pilot-s08-03",
+    "speaker_slot": "pilot-s08",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "home",
+    "prompt": "Ka inn mai ah singkung khat a om hi."
+  },
+  {
+    "clip_id": "pilot-s08-04",
+    "speaker_slot": "pilot-s08",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "technology",
+    "prompt": "Explain how to turn down the volume on a phone."
+  },
+  {
+    "clip_id": "pilot-s08-05",
+    "speaker_slot": "pilot-s08",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "technology",
+    "prompt": "Describe when you prefer to call someone instead of sending a message."
+  },
+  {
+    "clip_id": "pilot-s09-01",
+    "speaker_slot": "pilot-s09",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "work",
+    "prompt": "Ka nasep zawh ciangin ka inn ah ka ciah hi."
+  },
+  {
+    "clip_id": "pilot-s09-02",
+    "speaker_slot": "pilot-s09",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "community",
+    "prompt": "Ka lawmte tawh khuapi sungah ka kimu uh hi."
+  },
+  {
+    "clip_id": "pilot-s09-03",
+    "speaker_slot": "pilot-s09",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "encouragement",
+    "prompt": "Na lungkia kei in, i sep khawm ding hi."
+  },
+  {
+    "clip_id": "pilot-s09-04",
+    "speaker_slot": "pilot-s09",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "community",
+    "prompt": "Describe something neighbors can do together."
+  },
+  {
+    "clip_id": "pilot-s09-05",
+    "speaker_slot": "pilot-s09",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "community",
+    "prompt": "Explain how you would welcome a visitor."
+  },
+  {
+    "clip_id": "pilot-s10-01",
+    "speaker_slot": "pilot-s10",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "request",
+    "prompt": "Na gen thute hong gen kik in."
+  },
+  {
+    "clip_id": "pilot-s10-02",
+    "speaker_slot": "pilot-s10",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "time",
+    "prompt": "Nidang ni khat bangin tuni zong ka nasem hi."
+  },
+  {
+    "clip_id": "pilot-s10-03",
+    "speaker_slot": "pilot-s10",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "technology",
+    "prompt": "Aw ka za hi, ahi zongin na mai ka mu thei kei hi."
+  },
+  {
+    "clip_id": "pilot-s10-04",
+    "speaker_slot": "pilot-s10",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "time",
+    "prompt": "Say when you would like to meet a friend and why that time works."
+  },
+  {
+    "clip_id": "pilot-s10-05",
+    "speaker_slot": "pilot-s10",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "time",
+    "prompt": "Describe a plan you have for an ordinary weekend."
+  },
+  {
+    "clip_id": "pilot-s11-01",
+    "speaker_slot": "pilot-s11",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "family",
+    "prompt": "Ka naupangte tawh tangthu ka genkhawm hi."
+  },
+  {
+    "clip_id": "pilot-s11-02",
+    "speaker_slot": "pilot-s11",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "travel",
+    "prompt": "Zing ciangin lam pai ding pen ka ngaihsun hi."
+  },
+  {
+    "clip_id": "pilot-s11-03",
+    "speaker_slot": "pilot-s11",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "home",
+    "prompt": "Ka inn sungah meivak ka hal hi."
+  },
+  {
+    "clip_id": "pilot-s11-04",
+    "speaker_slot": "pilot-s11",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "request",
+    "prompt": "How would you ask someone to repeat a sentence more slowly?"
+  },
+  {
+    "clip_id": "pilot-s11-05",
+    "speaker_slot": "pilot-s11",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "question",
+    "prompt": "Ask two questions you might ask on a first visit to a town."
+  },
+  {
+    "clip_id": "pilot-s12-01",
+    "speaker_slot": "pilot-s12",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "food",
+    "prompt": "An a lum lai in i ne ding hi."
+  },
+  {
+    "clip_id": "pilot-s12-02",
+    "speaker_slot": "pilot-s12",
+    "mode": "read",
+    "target_condition": "quiet",
+    "topic": "greetings",
+    "prompt": "Nang tawh ka kimuh manin ka lungdam hi."
+  },
+  {
+    "clip_id": "pilot-s12-03",
+    "speaker_slot": "pilot-s12",
+    "mode": "read",
+    "target_condition": "everyday",
+    "topic": "community",
+    "prompt": "I ki huhkhawm leh nasep a baih zaw ding hi."
+  },
+  {
+    "clip_id": "pilot-s12-04",
+    "speaker_slot": "pilot-s12",
+    "mode": "speak",
+    "target_condition": "quiet",
+    "topic": "animals",
+    "prompt": "Describe an animal you have seen recently."
+  },
+  {
+    "clip_id": "pilot-s12-05",
+    "speaker_slot": "pilot-s12",
+    "mode": "speak",
+    "target_condition": "everyday",
+    "topic": "culture",
+    "prompt": "Describe an everyday custom you would like children to learn."
+  }
+]
