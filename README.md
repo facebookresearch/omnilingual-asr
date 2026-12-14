@@ -25,15 +25,16 @@ recording, select an Unlimited checkpoint and allow for increased processing tim
 zomi-speech transcribe interview.flac --model omniASR_LLM_Unlimited_300M_v2
 ```
 
-On Linux with a CPU-only environment, install matching PyTorch and torchaudio
-builds before installing Zomi Speech. The following pair is compatible with
-fairseq2 0.6. Install `libsndfile1` through your system package manager when
-needed. Building KenLM from source also requires a working C++ compiler.
+On x86-64 Linux with a CPU-only environment, install matching CPU builds of
+PyTorch, torchaudio, and fairseq2's native extension. Install `libsndfile1`
+through your system package manager when needed. Building KenLM from source
+requires a working C++ compiler.
 
 ```sh
-python -m pip install --index-url https://download.pytorch.org/whl/cpu \
-  torch==2.8.0 torchaudio==2.8.0
-python -m pip install -e .
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+  torch==2.8.0+cpu torchaudio==2.8.0+cpu
+python -m pip install --extra-index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu \
+  'fairseq2n==0.6+cpu' -e .
 zomi-speech transcribe recording.wav --device cpu
 ```
 

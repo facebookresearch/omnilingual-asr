@@ -27,7 +27,7 @@ classifiers=[
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "fairseq2[arrow]>=0.5.2,<=0.6.0",
-    "pyarrow>=20.0.0",
+    "pyarrow>=20.0.0,<26",  # fairseq2 0.6 requires NumPy 1.x.
     "torch",
     "torchaudio",
     "numba",
