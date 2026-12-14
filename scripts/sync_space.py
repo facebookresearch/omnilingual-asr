@@ -1,5 +1,6 @@
 """Publish the public static guide under the ZomiLanguage account."""
 
+import subprocess
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -21,7 +22,8 @@ app_file: index.html
 A Zomi Research Institute guide to contributing, evaluating, and training Zomi
 speech recognition.
 
-[Source code and local training tools](https://github.com/disciplesian/zomi-speech)
+[Source repository](https://github.com/disciplesian/zomi-speech) ·
+[Download the synced project source](downloads/zomi-speech-source.zip)
 """
 
 
@@ -37,6 +39,19 @@ def main() -> None:
     with TemporaryDirectory() as folder:
         staging = Path(folder) / "guide"
         copytree(repository / "docs", staging)
+        downloads = staging / "downloads"
+        downloads.mkdir()
+        subprocess.run(
+            [
+                "git",
+                "archive",
+                "--format=zip",
+                f"--output={downloads / 'zomi-speech-source.zip'}",
+                "HEAD",
+            ],
+            cwd=repository,
+            check=True,
+        )
         (staging / "README.md").write_text(CARD, encoding="utf-8")
         api.upload_folder(
             repo_id=SPACE,
