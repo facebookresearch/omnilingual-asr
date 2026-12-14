@@ -81,4 +81,4 @@ jobs:
       - name: Run pytest
         if: success() || (failure() && steps.install_package.outcome == 'success')
         run: |
-            pytest
+            python -m pytest
