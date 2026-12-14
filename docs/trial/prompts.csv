@@ -1,0 +1,11 @@
+﻿clip_id,speaker_slot,mode,target_condition,topic,prompt
+pilot-s01-01,pilot-s01,read,quiet,greetings,Zingsang ciangin ka lawmte tawh ka kihou hi.
+pilot-s01-02,pilot-s01,read,quiet,routine,An ka nekhit ciangin ka khualzin ding hi.
+pilot-s01-03,pilot-s01,read,everyday,weather,"Tuni-in huih a nung a, khua a vot hi."
+pilot-s01-04,pilot-s01,speak,quiet,routine,Tell us one thing you usually do after waking up.
+pilot-s01-05,pilot-s01,speak,everyday,routine,Describe what you did before recording this clip.
+pilot-s02-01,pilot-s02,read,quiet,family,Ka innkuan tawh an ka nekhawm uh hi.
+pilot-s02-02,pilot-s02,read,quiet,travel,Zing ciangin ka lawmte tawh khua dang ka pai ding hi.
+pilot-s02-03,pilot-s02,read,everyday,directions,Lam a thei kei leh mi khat ka dong ding hi.
+pilot-s02-04,pilot-s02,speak,quiet,food,Describe how you prepare a food you enjoy.
+pilot-s02-05,pilot-s02,speak,everyday,food,Tell us what you ate for a recent meal.

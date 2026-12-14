@@ -8,6 +8,10 @@ The pilot plans **60 clips from 12 speakers**. Each speaker gets five different 
 | [Review queue](assets/pilot-review.csv) | Expected audio paths, speaker IDs, the test split, and pending reviews |
 | [Recording and review log](assets/pilot-recording-log.csv) | The clip IDs plus fields for observed conditions, device category, consent, and human review |
 
+## Start with two speakers
+
+Use the [10-clip trial packet](assets/zomi-speech-trial.zip) to test slots `pilot-s01` and `pilot-s02`. The packet has its own review queue and local readiness check. [Read the trial instructions](trial/START-HERE.md).
+
 ## Collect and review
 
 1. Assign each slot to one consenting speaker. Ask for a mix of speakers and devices. Keep the roster and consent records in a private location. Check that each pilot speaker is excluded from training and development data.
