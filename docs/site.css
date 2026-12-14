@@ -50,3 +50,9 @@ footer{background:var(--green);color:white;padding:25px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.45em 1.3em;align-items:center}
 footer span{opacity:.88}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:24px;margin-top:30px}.hero img{height:260px}.tasks{grid-template-columns:1fr}.top nav{gap:.65em}.tab-list a{padding:.62em .45em}.wrap{width:calc(100% - 26px)}}
+
+.pilot{margin-top:24px;padding:20px;background:#edf4ec;border:1px solid var(--line);border-radius:10px}
+.pilot h3{margin:0 0 .3em}.pilot label{display:block;font-weight:700}
+.pilot select{max-width:100%;padding:.45em;border:1px solid #607b70;border-radius:6px;background:var(--white);color:var(--ink);font:inherit}
+.pilot li{margin:.4em 0}.pilot-links{margin-bottom:0}
+.pilot #pilot-status:empty,.pilot #pilot-cards:empty{display:none}

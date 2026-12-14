@@ -26,7 +26,7 @@ Use the [live guide](https://huggingface.co/spaces/ZomiLanguage/zomi-speech) for
 3. Use an anonymous, consistent speaker ID. Assign all clips from each speaker to a single split.
 4. Confirm permission for the intended use and have a second speaker check the transcript. Set `review_status` to `approved` only after both checks.
 
-Share recordings through your contributor group’s private channel. For a pilot, aim for 50–100 reviewed clips across speakers, microphones, and recording conditions.
+Share recordings through your contributor group’s private channel. The [pilot guide](docs/pilot.md) includes 60 draft prompts and a prefilled review queue for 12 speaker slots. Each slot includes read-aloud and spontaneous speech in quiet and everyday conditions.
 
 ## Quick start
 

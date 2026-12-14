@@ -72,3 +72,47 @@ document.querySelector("#manifest-form").addEventListener("submit", event => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = `Prepared ${files.length} recording${files.length === 1 ? "" : "s"} for review.`;
 });
+
+const pilot = document.querySelector("[data-prompts]");
+const selector = pilot.querySelector("#pilot-slot");
+const cards = pilot.querySelector("#pilot-cards");
+const pilotStatus = pilot.querySelector("#pilot-status");
+
+for (let index = 1; index <= 12; index += 1) {
+  const slot = `pilot-s${String(index).padStart(2, "0")}`;
+  selector.add(new Option(slot, slot));
+}
+
+let promptRequest;
+selector.addEventListener("change", async () => {
+  const selected = selector.value;
+  cards.replaceChildren();
+  pilotStatus.textContent = "";
+  if (!selected) return;
+
+  pilotStatus.textContent = "Loading recording prompts…";
+  try {
+    promptRequest ??= fetch(pilot.dataset.prompts).then(response => {
+      if (!response.ok) throw new Error("Prompts unavailable");
+      return response.json();
+    });
+    const prompts = await promptRequest;
+    if (selector.value !== selected) return;
+    cards.replaceChildren();
+
+    for (const prompt of prompts.filter(record => record.speaker_slot === selected)) {
+      const item = document.createElement("li");
+      const label = document.createElement("strong");
+      const mode = prompt.mode === "read" ? "Read" : "Speak";
+      label.textContent = `${prompt.clip_id} · ${mode} · ${prompt.target_condition}`;
+      item.append(label, document.createElement("br"), prompt.prompt);
+      cards.append(item);
+    }
+    pilotStatus.textContent = "";
+  } catch {
+    promptRequest = undefined;
+    if (selector.value === selected) {
+      pilotStatus.textContent = "Use the recording prompts CSV below to see your assigned prompts.";
+    }
+  }
+});
