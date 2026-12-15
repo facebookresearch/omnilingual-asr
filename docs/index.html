@@ -58,11 +58,17 @@
               <a id="open-direct" target="_blank" rel="noopener" hidden>Open the recording studio in a new tab</a>
             </div>
             <div class="studio-controls">
+              <div id="pilot-clip" class="pilot-clip" hidden>
+                <strong id="pilot-clip-title"></strong>
+                <p>Listen and save a copy. Give it directly to your pilot coordinator after confirming your permission for evaluation.</p>
+                <a href="#pilot">Back to assigned prompts</a>
+              </div>
               <fieldset class="prompt-mode">
                 <legend>Choose a prompt</legend>
                 <label><input type="radio" name="prompt-mode" value="speak" checked> Speak freely</label>
                 <label><input type="radio" name="prompt-mode" value="read"> Read aloud</label>
               </fieldset>
+              <button class="button studio-secondary" id="leave-pilot" type="button" hidden>Return to general recording</button>
               <p id="voice-prompt" class="voice-prompt" aria-live="polite" lang="en">In Zomi, describe one thing you did today.</p>
               <div class="recording-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <output id="voice-timer" aria-label="Elapsed recording time" aria-live="off">0:00 / 0:20</output>
@@ -73,7 +79,7 @@
                 <a class="button studio-secondary" id="save-voice" hidden download>Save recording</a>
               </div>
               <audio id="voice-playback" controls preload="metadata" aria-label="Your recording" hidden></audio>
-              <p id="voice-status" class="voice-status" role="status">Your browser will ask before turning on the microphone.</p>
+              <p id="voice-status" class="voice-status" role="status" tabindex="-1">Your browser will ask before turning on the microphone.</p>
               <p id="voice-offline" class="voice-offline" role="status" hidden>You’re offline. You can record and save a copy. Reconnect before sending.</p>
               <div id="voice-receipt" class="voice-receipt" hidden>
                 <label for="voice-receipt-code">Your submission receipt</label>
@@ -115,11 +121,12 @@
           </form>
           <p class="note">Keep the CSV beside its recordings. Fill in a consistent speaker ID, split, and reviewed transcript. Use a private ID in place of a speaker’s name. Leave the review status pending until a human reviewer confirms it.</p>
           <a href="assets/review-template.csv" download>Download a blank CSV template</a>
-          <section class="pilot" data-prompts="assets/pilot-prompts.json" aria-labelledby="pilot-title">
+          <section id="pilot" class="pilot" data-prompts="assets/pilot-prompts.json" aria-labelledby="pilot-title">
             <h3 id="pilot-title">First Zomi Speech pilot</h3>
-            <p>Sixty recording slots across 12 speakers. If your coordinator assigned you a slot, select it to see your five prompts. The read-aloud lines are drafts for a Zomi speaker to check before recording.</p>
+            <p>Sixty evaluation slots across 12 speakers. If your coordinator assigned you a slot, select it to see your five prompts. The read-aloud lines are drafts for a Zomi speaker to check before recording.</p>
             <label for="pilot-slot">Assigned speaker slot</label>
             <select id="pilot-slot"><option value="">Choose a slot</option></select>
+            <p><a href="pilot.md">Pilot instructions for speakers and coordinators</a></p>
             <p id="pilot-status" role="status"></p>
             <ol id="pilot-cards"></ol>
             <ul class="pilot-links">

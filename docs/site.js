@@ -28,7 +28,7 @@ tabs.forEach((tab, index) => {
   });
 });
 function showHash() {
-  const hash = location.hash === "#recording-studio" ? "#contribute" : location.hash;
+  const hash = ["#recording-studio", "#pilot"].includes(location.hash) ? "#contribute" : location.hash;
   showPanel(Math.max(0, tabs.findIndex(tab => tab.hash === hash)));
 }
 window.addEventListener("hashchange", showHash);
@@ -85,7 +85,7 @@ for (let index = 1; index <= 12; index += 1) {
 }
 
 let promptRequest;
-selector.addEventListener("change", async () => {
+async function showPilotPrompts() {
   const selected = selector.value;
   cards.replaceChildren();
   pilotStatus.textContent = "";
@@ -106,7 +106,20 @@ selector.addEventListener("change", async () => {
       const label = document.createElement("strong");
       const mode = prompt.mode === "read" ? "Read" : "Speak";
       label.textContent = `${prompt.clip_id} · ${mode} · ${prompt.target_condition}`;
-      item.append(label, document.createElement("br"), prompt.prompt);
+      const text = document.createElement("p");
+      text.lang = prompt.mode === "read" ? "ctd" : "en";
+      text.textContent = prompt.prompt;
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "button";
+      open.textContent = "Open in recorder";
+      open.setAttribute("aria-label", `Open ${prompt.clip_id} in recorder`);
+      open.addEventListener("click", () => {
+        document.querySelector("#recording-studio").dispatchEvent(
+          new CustomEvent("pilot-prompt", { detail: prompt }),
+        );
+      });
+      item.append(label, text, open);
       cards.append(item);
     }
     pilotStatus.textContent = "";
@@ -116,4 +129,13 @@ selector.addEventListener("change", async () => {
       pilotStatus.textContent = "Use the recording prompts CSV below to see your assigned prompts.";
     }
   }
-});
+}
+selector.addEventListener("change", showPilotPrompts);
+
+const assignedSlot = new URLSearchParams(location.search).get("slot");
+if (assignedSlot && Array.from(selector.options).some(option => option.value === assignedSlot)) {
+  selector.value = assignedSlot;
+  showPilotPrompts().then(() => {
+    if (location.hash === "#pilot") pilot.scrollIntoView();
+  });
+}

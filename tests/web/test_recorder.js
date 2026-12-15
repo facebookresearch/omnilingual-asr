@@ -15,6 +15,7 @@ class Element extends EventTarget {
     super();
     this.dataset = {};
   }
+  scrollIntoView() {}
   focus() {}
   load() {}
   reset() {}
@@ -137,4 +138,29 @@ test("an unverified receipt keeps playback and lets the speaker retry", async ()
   assert.equal(get("#voice-form").hidden, false);
   assert.equal(get("#save-voice").hidden, false);
   assert.match(get("#voice-status").textContent, /confirm delivery/);
+});
+
+test("evaluation prompts produce slot-named local clips with no training upload", async () => {
+  let submissions = 0;
+  const { get } = fixture({ onSend: async () => { submissions++; } });
+  const select = clip => get("#recording-studio").dispatchEvent(new CustomEvent("pilot-prompt", {
+    detail: {clip_id: clip, mode: "read", prompt: "Ka lawm hi."},
+  }));
+  select("pilot-s01-01");
+  assert.equal(get("#voice-prompt").textContent, "Ka lawm hi.");
+  assert.equal(get("#voice-prompt").lang, "ctd");
+  await click(get("#record-voice"));
+  await click(get("#stop-voice"));
+  assert.equal(get("#save-voice").download, "pilot-s01-01.m4a");
+  assert.equal(get("#voice-form").hidden, true);
+  get("#voice-consent").checked = true;
+  await click(get("#voice-form"), "submit");
+  assert.equal(submissions, 0);
+  select("pilot-s01-02");
+  assert.equal(get("#pilot-clip-title").textContent, "Pilot clip pilot-s01-01");
+  await click(get("#save-voice"));
+  select("pilot-s01-02");
+  assert.equal(get("#pilot-clip-title").textContent, "Pilot clip pilot-s01-02");
+  assert.equal(get("#record-voice").hidden, false);
+  assert.equal(get("#voice-playback").hidden, true);
 });

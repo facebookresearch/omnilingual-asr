@@ -17,6 +17,10 @@ const offlineNotice = studio.querySelector("#voice-offline");
 const receipt = studio.querySelector("#voice-receipt");
 const receiptCode = studio.querySelector("#voice-receipt-code");
 const copyReceipt = studio.querySelector("#copy-voice-receipt");
+const pilotCard = studio.querySelector("#pilot-clip");
+const pilotTitle = studio.querySelector("#pilot-clip-title");
+const leavePilot = studio.querySelector("#leave-pilot");
+const promptPicker = studio.querySelector(".prompt-mode");
 const promptOptions = studio.querySelectorAll('[name="prompt-mode"]');
 const endpoint = studio.dataset.submissionUrl;
 const publicKey = studio.dataset.submissionKey;
@@ -35,6 +39,8 @@ let started;
 let recordingTimer;
 let state = "ready";
 let permissionRequest = 0;
+let pilotPrompt;
+let pilotSaveRequested = false;
 
 function updateAvailability() {
   const offline = navigator.onLine === false;
@@ -47,10 +53,13 @@ function showState(next) {
   record.hidden = next !== "ready";
   stop.hidden = next !== "recording";
   reset.hidden = !["review", "sent"].includes(next);
-  form.hidden = !endpoint || next !== "review";
+  form.hidden = !endpoint || Boolean(pilotPrompt) || next !== "review";
   settings.hidden = form.hidden;
   download.hidden = !["review", "sent"].includes(next);
   receipt.hidden = next !== "sent";
+  pilotCard.hidden = !pilotPrompt;
+  promptPicker.hidden = Boolean(pilotPrompt);
+  leavePilot.hidden = !pilotPrompt || next !== "ready";
   promptOptions.forEach(option => { option.disabled = next !== "ready"; });
   studio.dataset.state = next;
   updateAvailability();
@@ -69,6 +78,7 @@ function clearRecording() {
   previewUrl = undefined;
   recording = undefined;
   recordingId = undefined;
+  pilotSaveRequested = false;
   playback.removeAttribute("src");
   playback.hidden = true;
   playback.load();
@@ -80,6 +90,11 @@ function clearRecording() {
 }
 
 download.addEventListener("click", () => {
+  if (pilotPrompt && state === "review") {
+    pilotSaveRequested = true;
+    status.textContent = "Check that your file was saved, then open the next assigned prompt.";
+    return;
+  }
   status.textContent = "Your browser is saving this recording to your device.";
 });
 
@@ -110,8 +125,11 @@ function acceptRecording() {
   playback.src = previewUrl;
   playback.hidden = false;
   download.href = previewUrl;
-  download.download = `zomi-${recordingId.slice(0, 8)}.${extension}`;
-  status.textContent = endpoint
+  const clipName = pilotPrompt?.clip_id || `zomi-${recordingId.slice(0, 8)}`;
+  download.download = `${clipName}.${extension}`;
+  status.textContent = pilotPrompt
+    ? "Listen and save your pilot recording. Then open the next assigned prompt."
+    : endpoint
     ? "Play your recording. When it sounds right, review the permission below and send it."
     : "Play your recording. Save a copy to keep it on your device.";
   showState("review");
@@ -181,6 +199,35 @@ promptOptions.forEach(button => {
     prompt.lang = button.value === "read" ? "ctd" : "en";
   });
 });
+studio.addEventListener("pilot-prompt", event => {
+  const next = event.detail;
+  if (!/^pilot-s(?:0[1-9]|1[0-2])-0[1-5]$/.test(next?.clip_id) ||
+      !["read", "speak"].includes(next.mode) || typeof next.prompt !== "string") return;
+  const canChange = state === "ready" || state === "sent" || (state === "review" && pilotSaveRequested);
+  if (canChange) {
+    pilotPrompt = next;
+    clearRecording();
+    pilotTitle.textContent = `Pilot clip ${next.clip_id}`;
+    prompt.textContent = next.prompt;
+    prompt.lang = next.mode === "read" ? "ctd" : "en";
+    status.textContent = "Pilot prompt ready. Tap Record when you’re ready to speak.";
+    record.focus();
+  } else {
+    status.textContent = "Save or finish the current clip. Tap Record again to start a different prompt.";
+    status.focus();
+  }
+  studio.scrollIntoView();
+});
+leavePilot.addEventListener("click", () => {
+  if (state !== "ready") return;
+  pilotPrompt = undefined;
+  const mode = studio.querySelector('[name="prompt-mode"]:checked').value;
+  prompt.textContent = prompts[mode];
+  prompt.lang = mode === "read" ? "ctd" : "en";
+  showState("ready");
+  status.textContent = "Ready for a general recording.";
+  record.focus();
+});
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopRecording();
 });
@@ -206,7 +253,7 @@ copyReceipt.addEventListener("click", async () => {
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!endpoint || !recording || state !== "review" || !consent.checked || navigator.onLine === false) return;
+  if (pilotPrompt || !endpoint || !recording || state !== "review" || !consent.checked || navigator.onLine === false) return;
   showState("sending");
   status.textContent = "Sending your recording…";
   const request = new FormData();
@@ -249,7 +296,7 @@ form.addEventListener("submit", async event => {
 
 if (location.hostname.endsWith(".hf.space") && window.top !== window.self) {
   const standalone = studio.querySelector("#open-direct");
-  standalone.href = new URL(location.pathname, location.origin).href;
+  standalone.href = new URL(location.pathname + location.search + location.hash, location.origin).href;
   standalone.hidden = false;
 }
 showState("ready");

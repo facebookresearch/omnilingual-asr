@@ -102,3 +102,7 @@ footer span{opacity:.88}
 .studio-help summary{cursor:pointer;padding:.5rem 0;text-decoration:underline}
 .studio-help li+li{margin-top:.45rem}
 .studio button:disabled{opacity:.58;cursor:default}
+
+.pilot-clip{background:#efe8fa;border:1px solid #c4b6dc;border-radius:.65rem;margin-bottom:.75rem;padding:.75rem}
+.pilot-clip p,#pilot-cards li p{margin:.35rem 0 .55rem}
+#pilot-cards li .button{min-height:44px}
