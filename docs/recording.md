@@ -40,3 +40,60 @@ a complete recording, playback, saving, permission denial, and a retry.
 If testing on Hugging Face, also check the embedded page and its direct
 recording link. Run private intake checks with a test recording before enabling
 submission for contributors.
+
+## Technical whitepaper
+
+### Goals and boundaries
+
+Zomi Speech builds a community-led path from natural speech to reliable
+transcription and searchable Zomi text. Speakers can contribute by recording,
+transcribing, or reviewing, with a workflow that preserves wording and
+acknowledges legitimate differences in speech. The browser studio records
+and plays back audio. It does not assign a transcript or start training.
+
+### From recording to data ready for review
+
+| Step | Responsibility | Evidence |
+| --- | --- | --- |
+| Record | Speaker checks their audio and chooses whether to give permission | Original clip and permission version |
+| Intake | Private service validates the clip and assigns a receipt | Receipt, content hash, permitted uses, and pending review status |
+| Review | Zomi reviewer listens and enters the verbatim transcript | Transcript, reviewer record, and any quality flags |
+| Prepare | Dataset maintainer normalizes a copy to mono 16 kHz WAV and splits by speaker | Source link, transformation record, and a manifest for each split |
+| Evaluate | Evaluator compares checkpoints on the same held-out recordings | Corpus word and character error rates, runtime, and reviewed errors |
+
+The original audio and the normalized derivative should remain traceable to
+each other. Audio and transcripts stay private unless separate permission
+allows publication. Reviewers should keep personal details out of publicly
+shared examples. Use a stable pseudonymous speaker ID to keep the same
+speaker out of multiple splits. Review possible repeated recordings and
+document speaker, device, and recording-condition coverage before reporting
+an accuracy result.
+
+### Recognition and synthesis
+
+Start speech recognition evaluation with an existing Omnilingual ASR
+checkpoint. Compare models using the same reviewed benchmark, report word and
+character error rates, and inspect substitutions, omissions, names, and
+common spelling alternatives with Zomi speakers. Separate reporting for
+read and spontaneous speech where the set is large enough to support it.
+Use the existing command-line guide to prepare and validate the manifest.
+
+A future voice-synthesis track needs its own speaker permission and reviewed
+script, with evaluation for intelligibility, rhythm, pronunciation, and
+naturalness. Use independent Zomi listeners and document the voice and
+material covered by permission before releasing a synthesizer.
+
+### Delivery and compatibility
+
+GitHub Pages and Hugging Face host the same static browser experience. The
+recorder checks for a secure context and a supported microphone API at the
+point of use. Its media format is selected at runtime. The web manifest
+provides home-screen metadata on browsers that support it. The service needs
+network access to load the guide, and browser and device checks should be
+recorded before advertising support for a specific platform.
+
+The automatic checks exercise the recorder with a simulated microphone and
+intake response. Real-device acceptance should include iPhone and iPad Safari,
+Android Chrome, and desktop Chrome, Safari, Firefox, and Edge where available.
+Use a consented or test recording for each check and log the browser version,
+the actual audio format, playback, save, and rejection behavior.
