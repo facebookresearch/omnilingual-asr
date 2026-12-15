@@ -1,0 +1,111 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const test = require("node:test");
+const vm = require("node:vm");
+
+const script = fs.readFileSync(
+  require("node:path").join(__dirname, "../../docs/recorder.js"),
+  "utf8"
+);
+
+class Element extends EventTarget {
+  constructor() {
+    super();
+    this.dataset = {};
+  }
+  focus() {}
+  load() {}
+  reset() {}
+  removeAttribute(name) { delete this[name]; }
+}
+
+function fixture({ denied = false, onSend } = {}) {
+  const elements = new Map();
+  const get = name => {
+    if (!elements.has(name)) elements.set(name, new Element());
+    return elements.get(name);
+  };
+  const studio = get("#recording-studio");
+  studio.querySelector = get;
+  studio.querySelectorAll = () => [];
+  if (onSend) studio.dataset.submissionUrl = "https://example.org/intake";
+  let stopped = 0;
+  class Recorder extends EventTarget {
+    static isTypeSupported(type) { return type === "audio/mp4"; }
+    mimeType = "audio/mp4";
+    start() { this.state = "recording"; }
+    stop() {
+      this.state = "inactive";
+      const event = new Event("dataavailable");
+      event.data = new Blob(["test clip"], { type: this.mimeType });
+      this.dispatchEvent(event);
+      this.dispatchEvent(new Event("stop"));
+    }
+  }
+  const page = new Element();
+  page.querySelector = get;
+  const window = new Element();
+  window.top = window.self = window;
+  window.MediaRecorder = Recorder;
+  window.crypto = { randomUUID: () => "a12be6c5-fd10-4980-bfef-65816d4355a1" };
+  vm.runInNewContext(script, {
+    document: page, window, navigator: { mediaDevices: { async getUserMedia() {
+      if (denied) throw Object.assign(new Error(), { name: "NotAllowedError" });
+      return { getTracks: () => [{ stop() { stopped++; } }] };
+    } } },
+    MediaRecorder: Recorder, Blob, URL, performance, crypto: window.crypto,
+    FormData, AbortController, fetch: onSend, setInterval, clearInterval,
+    setTimeout, clearTimeout, location: { hostname: "guide.example.org" },
+  });
+  return { get, countStopped: () => stopped };
+}
+
+async function click(node, event = "click") {
+  node.dispatchEvent(new Event(event, { cancelable: true }));
+  await new Promise(resolve => setImmediate(resolve));
+}
+
+test("records, releases the microphone, plays and saves locally, then resets", async () => {
+  const { get, countStopped } = fixture();
+  assert.equal(get("#voice-form").hidden, true);
+  await click(get("#record-voice"));
+  assert.equal(get("#stop-voice").hidden, false);
+  await click(get("#stop-voice"));
+  assert.equal(countStopped(), 1);
+  assert.equal(get("#voice-playback").hidden, false);
+  assert.match(get("#save-voice").download, /^zomi-.*\.m4a$/);
+  assert.equal(get("#voice-form").hidden, true);
+  await click(get("#redo-voice"));
+  assert.equal(get("#voice-playback").hidden, true);
+  assert.equal(get("#record-voice").hidden, false);
+});
+
+test("permission denial returns to Record with an explanation", async () => {
+  const { get } = fixture({ denied: true });
+  await click(get("#record-voice"));
+  assert.equal(get("#record-voice").hidden, false);
+  assert.match(get("#voice-status").textContent, /permission|denied/i);
+});
+
+test("configured intake requires consent and a verifiable receipt", async () => {
+  let sends = 0;
+  const { get } = fixture({ onSend: async (_endpoint, options) => {
+    sends++;
+    assert.equal(options.body.get("consent"), "zomi-speech-training-v1");
+    assert.equal(options.body.get("audio").type, "audio/mp4");
+    return { ok: true, json: async () => ({ receipt: options.body.get("id") }) };
+  } });
+  await click(get("#record-voice"));
+  await click(get("#stop-voice"));
+  assert.equal(get("#voice-form").hidden, false);
+  await click(get("#voice-form"), "submit");
+  assert.equal(sends, 0);
+  get("#voice-consent").checked = true;
+  await click(get("#voice-form"), "submit");
+  assert.equal(sends, 1);
+  assert.match(get("#voice-status").textContent, /Recording received/);
+  assert.equal(get("#voice-form").hidden, true);
+  await click(get("#redo-voice"));
+});

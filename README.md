@@ -19,6 +19,21 @@ Zomi Speech uses Meta’s [Omnilingual ASR](https://github.com/facebookresearch/
 
 Use the [live guide](https://huggingface.co/spaces/ZomiLanguage/zomi-speech) for the visual walkthrough and browser-based review CSV builder. The [homepage source](docs/index.html) is in this repository. To run the website locally from the repository root, use `python -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000).
 
+## Record in your browser
+
+Open the **Record & contribute** tab in the [Zomi Speech guide](https://huggingface.co/spaces/ZomiLanguage/zomi-speech).
+On an HTTPS page, tap **Record**, allow microphone access, and speak for up to
+20 seconds. Tap **Stop** to listen back, then choose **Save recording**, **Record again**, or **Send recording for review** after granting permission. If an embedded page cannot open the microphone, open the
+recording studio directly in a new tab.
+
+Browser recordings use the format your device supports, such as M4A or WebM.
+For the training or evaluation workflow, convert a copy to mono 16 kHz WAV
+and have a Zomi speaker review the transcript. Keep any consent records and
+personal recordings in your private collection.
+
+The hosted recorder sends contributions to a private review queue and returns a receipt.
+See the [recording and submission notes](docs/recording.md) for permission, data handling, and verification steps.
+
 ## Contribute
 
 1. Record 5–20 seconds of natural Zomi speech in a quiet space.

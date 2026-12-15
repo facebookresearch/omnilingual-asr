@@ -85,3 +85,4 @@ jobs:
         run: |
             python -m pytest
             node --check docs/site.js
+            node --test tests/web/test_recorder.js
