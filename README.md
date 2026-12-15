@@ -39,6 +39,22 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
+### Practise with sample files
+
+[Download the practice packet](docs/assets/zomi-speech-quickstart.zip) for two
+one-second WAV test tones and a blank review CSV. With the CLI installed, you
+can generate the same files locally and practise preparing a manifest:
+
+```sh
+zomi-speech sample-data zomi-practice
+cd zomi-practice
+zomi-speech prepare recordings/sample-01.wav recordings/sample-02.wav > practice.csv
+```
+
+These commands run without downloading a model. The tones contain no speech.
+For transcription or evaluation, use your own consented Zomi recordings and
+have a Zomi speaker verify each reference transcript.
+
 ### Install
 
 For the tested x86-64 Linux CPU setup, install matching CPU builds. Install `libsndfile1` through your system package manager if needed. KenLM may require a C++ compiler and CMake.

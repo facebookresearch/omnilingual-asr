@@ -34,7 +34,9 @@ def check_trial(root: Path) -> int:
     log = read_rows(root / "recording-log.csv", "clip_id")
     expected_audio = {f"recordings/{clip}.wav" for clip in CLIPS}
     if set(reviews) - expected_audio or set(log) - set(CLIPS):
-        raise ValueError("The packet contains a row with an unexpected clip ID or path.")
+        raise ValueError(
+            "The packet contains a row with an unexpected clip ID or path."
+        )
 
     ready = 0
     for clip, slot in CLIPS.items():
