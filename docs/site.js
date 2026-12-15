@@ -28,7 +28,8 @@ tabs.forEach((tab, index) => {
   });
 });
 function showHash() {
-  showPanel(Math.max(0, tabs.findIndex(tab => tab.hash === location.hash)));
+  const hash = location.hash === "#recording-studio" ? "#contribute" : location.hash;
+  showPanel(Math.max(0, tabs.findIndex(tab => tab.hash === hash)));
 }
 window.addEventListener("hashchange", showHash);
 showHash();

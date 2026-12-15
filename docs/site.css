@@ -56,3 +56,36 @@ footer span{opacity:.88}
 .pilot select{max-width:100%;padding:.45em;border:1px solid #607b70;border-radius:6px;background:var(--white);color:var(--ink);font:inherit}
 .pilot li{margin:.4em 0}.pilot-links{margin-bottom:0}
 .pilot #pilot-status:empty,.pilot #pilot-cards:empty{display:none}
+
+/* The recording studio is the first action on the contribution tab. */
+.studio{display:grid;grid-template-columns:minmax(190px,.85fr) minmax(0,1.15fr);gap:clamp(20px,5vw,56px);
+  padding:clamp(19px,4vw,38px);margin:0 0 2.8rem;border-radius:22px;color:#fff9ea;
+  background:radial-gradient(ellipse at 8% 4%,#296b61 0,transparent 66%),#123d39}
+.studio h2{font:700 clamp(2.1rem,5vw,3.7rem)/1.05 Georgia,serif;margin:.4em 0;letter-spacing:-.045em}
+.studio-intro p:not(.eyebrow){max-width:29ch;color:#e0eee6}
+.studio .eyebrow{color:#ffda94}
+.studio-controls{min-width:0;background:#fff9ee;color:#173b36;border:1px solid #c6d7cd;border-radius:16px;padding:clamp(16px,3vw,24px)}
+.prompt-mode,.studio fieldset{border:0;margin:0;padding:0;min-width:0}
+.studio legend{font-weight:750;margin-bottom:.35em}
+.prompt-mode label{display:inline-flex;align-items:center;padding:.3rem .7rem .3rem .4rem;margin:.15rem .25rem .15rem 0;border:1px solid #98b4a8;border-radius:9px;min-height:44px}
+.studio input[type=radio],.studio input[type=checkbox]{accent-color:#12584b;margin:.25em .45em .25em .15em;width:1.15rem;height:1.15rem;vertical-align:middle}
+.voice-prompt{background:#ebf3e9;padding:.8rem;border-radius:.6rem;margin:.75rem 0}
+.recording-meter{display:inline-flex;gap:4px;align-items:center;vertical-align:middle;height:26px;margin-right:10px}
+.recording-meter i{width:4px;height:12px;display:block;background:#7aa395;border-radius:3px}
+.recording-meter i:nth-child(2n){height:22px}.recording-meter i:nth-child(3n){height:17px}
+.studio[data-state=recording] .recording-meter i{background:#a93735;animation:record-pulse .5s infinite alternate}
+.studio[data-state=recording] .recording-meter i:nth-child(2n){animation-delay:.2s}
+@keyframes record-pulse{from{transform:scaleY(.55)}to{transform:scaleY(1.08)}}
+#voice-timer{font-variant-numeric:tabular-nums;font-weight:750;vertical-align:middle}
+.voice-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0}
+.studio .button{min-height:44px}
+.studio .studio-stop{background:#9e3434}
+.studio .studio-secondary{background:#dfede4;color:#194438;border:1px solid #9ebdaf}
+.studio audio{display:block;width:100%;margin:.8rem 0}
+.studio [hidden]{display:none!important}
+.voice-status{min-height:1.6em;margin:.6rem 0;color:#3d5c53;overflow-wrap:anywhere}
+#voice-permissions{border-top:1px solid #adbfaf;padding-top:.8rem}
+#voice-permissions label{display:block;margin:.6rem 0 1rem}
+@media(max-width:680px){.studio{grid-template-columns:minmax(0,1fr)}.tab-list{flex-wrap:wrap;gap:4px}}
+@media(prefers-reduced-motion:reduce){.studio .recording-meter i{animation:none!important}}
+.studio #voice-form{background:transparent;padding:0;margin:0;border-radius:0}
