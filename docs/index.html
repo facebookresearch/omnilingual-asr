@@ -49,6 +49,11 @@
               <p class="eyebrow">YOUR VOICE, YOUR CHOICE</p>
               <h2 id="studio-title">Record your Zomi voice</h2>
               <p>Tap Record, speak for up to 20 seconds, then listen to your clip before saving or sending it.</p>
+              <ol class="studio-steps" aria-label="Recording steps">
+                <li><span aria-hidden="true">●</span> Record</li>
+                <li><span aria-hidden="true">▶</span> Listen</li>
+                <li><span aria-hidden="true">✓</span> Send</li>
+              </ol>
               <p><a href="recording.md">Recording and privacy guide</a></p>
               <a id="open-direct" target="_blank" rel="noopener" hidden>Open the recording studio in a new tab</a>
             </div>
@@ -69,13 +74,28 @@
               </div>
               <audio id="voice-playback" controls preload="metadata" aria-label="Your recording" hidden></audio>
               <p id="voice-status" class="voice-status" role="status">Your browser will ask before turning on the microphone.</p>
+              <p id="voice-offline" class="voice-offline" role="status" hidden>You’re offline. You can record and save a copy. Reconnect before sending.</p>
+              <div id="voice-receipt" class="voice-receipt" hidden>
+                <label for="voice-receipt-code">Your submission receipt</label>
+                <input id="voice-receipt-code" type="text" readonly spellcheck="false">
+                <button class="button studio-secondary" id="copy-voice-receipt" type="button">Copy receipt</button>
+                <p>Keep this code if you ever need to request removal.</p>
+              </div>
+              <details class="studio-help">
+                <summary>Microphone and home-screen help</summary>
+                <ul>
+                  <li>Open this page directly in your browser if you arrived inside another app.</li>
+                  <li>If you previously blocked the microphone, allow it in your browser’s site settings and try again.</li>
+                  <li>On iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen. On Android, look for Install or Add to Home screen in the browser menu.</li>
+                </ul>
+              </details>
               <noscript><p>Enable JavaScript to record in this browser.</p></noscript>
               <form id="voice-form" hidden>
                 <fieldset id="voice-permissions" hidden>
                   <legend>Permission to contribute</legend>
                   <p>Send only your own voice. Avoid names, addresses and other people’s voices. A reviewer checks each contribution before it can be used.</p>
                   <label><input id="voice-consent" type="checkbox" required> I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to train Zomi speech recognition. I can request removal using the receipt.</label>
-                  <button class="button studio-primary" id="send-voice" type="submit">Send recording for review</button>
+                  <button class="button studio-primary" id="send-voice" type="submit" disabled>Send recording for review</button>
                 </fieldset>
               </form>
             </div>

@@ -34,6 +34,9 @@ personal recordings in your private collection.
 The hosted recorder sends contributions to a private review queue and returns a receipt.
 See the [recording and submission notes](docs/recording.md) for permission, data handling, and verification steps.
 
+The [private review procedure and pilot checklist](docs/review.md) cover listening,
+recording a reviewer decision, and preparing a private training manifest.
+
 ## Contribute
 
 1. Record 5–20 seconds of natural Zomi speech in a quiet space.

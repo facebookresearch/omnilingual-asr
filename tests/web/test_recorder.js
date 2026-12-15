@@ -21,7 +21,7 @@ class Element extends EventTarget {
   removeAttribute(name) { delete this[name]; }
 }
 
-function fixture({ denied = false, onSend } = {}) {
+function fixture({ denied = false, onSend, online = true } = {}) {
   const elements = new Map();
   const get = name => {
     if (!elements.has(name)) elements.set(name, new Element());
@@ -51,7 +51,7 @@ function fixture({ denied = false, onSend } = {}) {
   window.MediaRecorder = Recorder;
   window.crypto = { randomUUID: () => "a12be6c5-fd10-4980-bfef-65816d4355a1" };
   vm.runInNewContext(script, {
-    document: page, window, navigator: { mediaDevices: { async getUserMedia() {
+    document: page, window, navigator: { onLine: online, mediaDevices: { async getUserMedia() {
       if (denied) throw Object.assign(new Error(), { name: "NotAllowedError" });
       return { getTracks: () => [{ stop() { stopped++; } }] };
     } } },
@@ -107,5 +107,34 @@ test("configured intake requires consent and a verifiable receipt", async () => 
   assert.equal(sends, 1);
   assert.match(get("#voice-status").textContent, /Recording received/);
   assert.equal(get("#voice-form").hidden, true);
+  assert.equal(get("#voice-receipt").hidden, false);
+  assert.equal(get("#voice-receipt-code").value, "a12be6c5-fd10-4980-bfef-65816d4355a1");
   await click(get("#redo-voice"));
+});
+
+test("offline recording can be saved and will not attempt an upload", async () => {
+  const { get } = fixture({ online: false, onSend: () => assert.fail("uploaded offline") });
+  await click(get("#record-voice"));
+  await click(get("#stop-voice"));
+  assert.equal(get("#save-voice").hidden, false);
+  assert.equal(get("#voice-offline").hidden, false);
+  get("#voice-consent").checked = true;
+  await click(get("#voice-consent"), "change");
+  assert.equal(get("#send-voice").disabled, true);
+  await click(get("#voice-form"), "submit");
+  assert.equal(get("#voice-receipt").hidden, true);
+});
+
+test("an unverified receipt keeps playback and lets the speaker retry", async () => {
+  const { get } = fixture({ onSend: async () => ({
+    ok: true, json: async () => ({ receipt: "wrong-receipt" }),
+  }) });
+  await click(get("#record-voice"));
+  await click(get("#stop-voice"));
+  get("#voice-consent").checked = true;
+  await click(get("#voice-form"), "submit");
+  assert.equal(get("#voice-receipt").hidden, true);
+  assert.equal(get("#voice-form").hidden, false);
+  assert.equal(get("#save-voice").hidden, false);
+  assert.match(get("#voice-status").textContent, /confirm delivery/);
 });

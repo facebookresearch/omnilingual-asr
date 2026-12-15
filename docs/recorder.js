@@ -13,6 +13,11 @@ const consent = studio.querySelector("#voice-consent");
 const form = studio.querySelector("#voice-form");
 const settings = studio.querySelector("#voice-permissions");
 const prompt = studio.querySelector("#voice-prompt");
+const offlineNotice = studio.querySelector("#voice-offline");
+const receipt = studio.querySelector("#voice-receipt");
+const receiptCode = studio.querySelector("#voice-receipt-code");
+const copyReceipt = studio.querySelector("#copy-voice-receipt");
+const promptOptions = studio.querySelectorAll('[name="prompt-mode"]');
 const endpoint = studio.dataset.submissionUrl;
 const publicKey = studio.dataset.submissionKey;
 const prompts = {
@@ -29,6 +34,13 @@ let recordingId;
 let started;
 let recordingTimer;
 let state = "ready";
+let permissionRequest = 0;
+
+function updateAvailability() {
+  const offline = navigator.onLine === false;
+  offlineNotice.hidden = !offline;
+  send.disabled = offline || !consent.checked || state !== "review";
+}
 
 function showState(next) {
   state = next;
@@ -38,7 +50,10 @@ function showState(next) {
   form.hidden = !endpoint || next !== "review";
   settings.hidden = form.hidden;
   download.hidden = !["review", "sent"].includes(next);
+  receipt.hidden = next !== "sent";
+  promptOptions.forEach(option => { option.disabled = next !== "ready"; });
   studio.dataset.state = next;
+  updateAvailability();
 }
 
 function releaseMicrophone() {
@@ -48,6 +63,7 @@ function releaseMicrophone() {
 }
 
 function clearRecording() {
+  permissionRequest++;
   releaseMicrophone();
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = undefined;
@@ -58,6 +74,7 @@ function clearRecording() {
   playback.load();
   download.removeAttribute("href");
   form.reset();
+  receiptCode.value = "";
   timer.textContent = "0:00 / 0:20";
   showState("ready");
 }
@@ -107,25 +124,28 @@ record.addEventListener("click", async () => {
     status.textContent = "Open this guide in a current browser over HTTPS to use the microphone.";
     return;
   }
+  const request = ++permissionRequest;
   showState("requesting");
   status.textContent = "Allow microphone access when your browser asks.";
   try {
-    media = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-    if (state !== "requesting") {
-      releaseMicrophone();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    if (request !== permissionRequest) {
+      stream.getTracks().forEach(track => track.stop());
       return;
     }
+    media = stream;
     const formats = ["audio/mp4", "audio/webm;codecs=opus", "audio/ogg;codecs=opus"];
     const mimeType = formats.find(type => MediaRecorder.isTypeSupported(type));
     recorder = new MediaRecorder(media, mimeType ? { mimeType } : undefined);
     segments = [];
     recorder.addEventListener("dataavailable", event => {
-      if (event.data.size) segments.push(event.data);
+      if (request === permissionRequest && event.data.size) segments.push(event.data);
     });
     recorder.addEventListener("stop", () => {
-      if (["recording", "stopping"].includes(state)) acceptRecording();
+      if (request === permissionRequest && ["recording", "stopping"].includes(state)) acceptRecording();
     }, { once: true });
     recorder.addEventListener("error", () => {
+      if (request !== permissionRequest) return;
       clearRecording();
       status.textContent = "Recording stopped unexpectedly. Tap Record again to retry.";
     }, { once: true });
@@ -140,6 +160,7 @@ record.addEventListener("click", async () => {
       if (seconds === maximumSeconds) stopRecording();
     }, 120);
   } catch (error) {
+    if (request !== permissionRequest) return;
     clearRecording();
     status.textContent = error.name === "NotAllowedError"
       ? "Microphone access was denied. Check your browser permissions or open the guide directly."
@@ -154,7 +175,7 @@ reset.addEventListener("click", () => {
   status.textContent = "Ready for a new recording.";
   record.focus();
 });
-studio.querySelectorAll('[name="prompt-mode"]').forEach(button => {
+promptOptions.forEach(button => {
   button.addEventListener("change", () => {
     prompt.textContent = prompts[button.value];
     prompt.lang = button.value === "read" ? "ctd" : "en";
@@ -164,14 +185,28 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopRecording();
 });
 window.addEventListener("pagehide", () => {
-  state = "ready";
-  releaseMicrophone();
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  if (state === "requesting" || state === "recording" || state === "stopping") {
+    clearRecording();
+    status.textContent = "Ready for a new recording.";
+  }
+});
+window.addEventListener("online", updateAvailability);
+window.addEventListener("offline", updateAvailability);
+consent.addEventListener("change", updateAvailability);
+copyReceipt.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(receiptCode.value);
+    status.textContent = "Receipt copied.";
+  } catch {
+    receiptCode.focus();
+    receiptCode.select();
+    status.textContent = "Receipt selected. Copy it from the field.";
+  }
 });
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!endpoint || !recording || state !== "review" || !consent.checked) return;
+  if (!endpoint || !recording || state !== "review" || !consent.checked || navigator.onLine === false) return;
   showState("sending");
   status.textContent = "Sending your recording…";
   const request = new FormData();
@@ -188,12 +223,21 @@ form.addEventListener("submit", async event => {
     const response = await fetch(endpoint, {
       method: "POST", body: request, headers, signal: controller.signal,
     });
-    if (!response.ok) throw new Error("Submission failed");
+    if (!response.ok) {
+      if (response.status === 429) {
+        showState("review");
+        status.textContent = "The studio is receiving many clips. Save yours or try again later.";
+        send.focus();
+        return;
+      }
+      throw new Error("Submission failed");
+    }
     const reply = await response.json();
     if (reply.receipt !== recordingId) throw new Error("Receipt could not be verified");
+    receiptCode.value = reply.receipt;
     showState("sent");
-    status.textContent = `Recording received for review. Keep this receipt: ${reply.receipt}`;
-    reset.focus();
+    status.textContent = "Recording received for review.";
+    copyReceipt.focus();
   } catch {
     showState("review");
     status.textContent = "We couldn’t confirm delivery. Try again or save a copy to your device.";
@@ -209,3 +253,10 @@ if (location.hostname.endsWith(".hf.space") && window.top !== window.self) {
   standalone.hidden = false;
 }
 showState("ready");
+
+// The same service worker can run at the Pages project path or the Space root.
+if (window.top === window.self && navigator.serviceWorker) {
+  navigator.serviceWorker.register("./studio-worker.js").catch(() => {
+    // Recording and sending also work without offline caching.
+  });
+}

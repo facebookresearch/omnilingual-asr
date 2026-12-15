@@ -14,14 +14,14 @@ ffmpeg -i recording.webm -ac 1 -ar 16000 recording.wav
 The guide offers local recording and saving even if intake is unavailable. The recorder
 never accesses the microphone until the visitor chooses Record. It keeps the
 recording in memory until the visitor saves it, sends it after reviewing the
-permission, or leaves the page.
+permission, or leaves the page. The app never queues an upload in the background.
 
 The guide sends contributions to the private Zomi Speech intake. It uses a
 public anonymous API key for the Edge Function gateway and sends a multipart HTTPS POST with
 `audio` (the clip), `id` (a client-generated UUID), and `consent`
 (the acknowledged permission version). A successful response is a 2xx status
 and a JSON object with `receipt` equal to the submitted UUID. A retry uses the
-same UUID. The browser never marks a clip as received without that receipt.
+same UUID. The receipt can be copied after a confirmed submission. The browser never marks a clip as received without that receipt.
 
 A browser recording can last up to 20 seconds. The server checks the request
 size and audio container header, limits intake volume, and stores audio in a
@@ -34,6 +34,12 @@ stay on the server. To request removal, keep your receipt and contact the
 The recording permission covers speech recognition training. Ask separately
 for permission before using contributed recordings for public release,
 evaluation, or voice synthesis.
+
+## Review and prepare contributed clips
+
+Use the [private review procedure](review.md) to inspect received clips, record
+review decisions, and prepare a private training manifest. The procedure
+includes a device test matrix for a small speaker pilot.
 
 ## Verify a deployment
 
@@ -91,9 +97,12 @@ material covered by permission before releasing a synthesizer.
 GitHub Pages and Hugging Face host the same static browser experience. The
 recorder checks for a secure context and a supported microphone API at the
 point of use. Its media format is selected at runtime. The web manifest
-provides home-screen metadata on browsers that support it. The service needs
-network access to load the guide, and browser and device checks should be
-recorded before advertising support for a specific platform.
+provides home-screen metadata on browsers that support it. Open the direct
+studio online once and let it finish loading before relying on offline use.
+A supported browser can then reopen the recorder offline and save a clip to
+the device. Sending requires a connection. Reloading or closing the page can
+discard unsaved audio, so save a copy before leaving. The app caches public
+interface files only. Browser storage eviction can clear the offline cache.
 
 The automatic checks exercise the recorder with a simulated microphone and
 intake response. Real-device acceptance should include iPhone and iPad Safari,
