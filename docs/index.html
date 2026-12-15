@@ -44,11 +44,11 @@
           <a href="#train">Train</a>
         </nav>
         <section id="contribute" class="panel">
-          <section id="recording-studio" class="studio" aria-labelledby="studio-title">
+          <section id="recording-studio" class="studio" aria-labelledby="studio-title" data-submission-url="https://kqtvfkkaymgliorxpqpt.supabase.co/functions/v1/zomi-speech-intake" data-submission-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdHZma2theW1nbGlvcnhwcXB0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0NjM2ODcsImV4cCI6MjA4MjAzOTY4N30.jFvwzy9udwpgfU6q4ujIZ8G_Ky3vaGUYUwBtW0Md5gY">
             <div class="studio-intro">
               <p class="eyebrow">YOUR VOICE, YOUR CHOICE</p>
               <h2 id="studio-title">Record your Zomi voice</h2>
-              <p>Tap Record, speak for up to 20 seconds, then listen to your clip before saving it.</p>
+              <p>Tap Record, speak for up to 20 seconds, then listen to your clip before saving or sending it.</p>
               <p><a href="recording.md">Recording and privacy guide</a></p>
               <a id="open-direct" target="_blank" rel="noopener" hidden>Open the recording studio in a new tab</a>
             </div>
@@ -74,7 +74,7 @@
                 <fieldset id="voice-permissions" hidden>
                   <legend>Permission to contribute</legend>
                   <p>Send only your own voice. Avoid names, addresses and other people’s voices. A reviewer checks each contribution before it can be used.</p>
-                  <label><input id="voice-consent" type="checkbox" required> I’m 18 or older and agree that Zomi Research Institute may store and review this recording for Zomi speech recognition training.</label>
+                  <label><input id="voice-consent" type="checkbox" required> I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to train Zomi speech recognition. I can request removal using the receipt.</label>
                   <button class="button studio-primary" id="send-voice" type="submit">Send recording for review</button>
                 </fieldset>
               </form>

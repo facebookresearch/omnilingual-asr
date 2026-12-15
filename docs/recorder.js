@@ -14,6 +14,7 @@ const form = studio.querySelector("#voice-form");
 const settings = studio.querySelector("#voice-permissions");
 const prompt = studio.querySelector("#voice-prompt");
 const endpoint = studio.dataset.submissionUrl;
+const publicKey = studio.dataset.submissionKey;
 const prompts = {
   read: "Tuni-in huih a nung a, khua a vot hi.",
   speak: "In Zomi, describe one thing you did today.",
@@ -180,7 +181,13 @@ form.addEventListener("submit", async event => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {
-    const response = await fetch(endpoint, { method: "POST", body: request, signal: controller.signal });
+    const headers = publicKey ? {
+      apikey: publicKey,
+      Authorization: `Bearer ${publicKey}`,
+    } : {};
+    const response = await fetch(endpoint, {
+      method: "POST", body: request, headers, signal: controller.signal,
+    });
     if (!response.ok) throw new Error("Submission failed");
     const reply = await response.json();
     if (reply.receipt !== recordingId) throw new Error("Receipt could not be verified");

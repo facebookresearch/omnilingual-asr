@@ -11,26 +11,29 @@ ffmpeg -i recording.webm -ac 1 -ar 16000 recording.wav
 
 ## Direct contributions
 
-With no intake URL, the guide offers local recording and saving. The recorder
+The guide offers local recording and saving even if intake is unavailable. The recorder
 never accesses the microphone until the visitor chooses Record. It keeps the
 recording in memory until the visitor saves it, sends it after reviewing the
 permission, or leaves the page.
 
-Set the recording studio’s `data-submission-url` only when a private intake
-service is available. The guide then sends a multipart HTTPS POST with
+The guide sends contributions to the private Zomi Speech intake. It uses a
+public anonymous API key for the Edge Function gateway and sends a multipart HTTPS POST with
 `audio` (the clip), `id` (a client-generated UUID), and `consent`
 (the acknowledged permission version). A successful response is a 2xx status
 and a JSON object with `receipt` equal to the submitted UUID. A retry uses the
 same UUID. The browser never marks a clip as received without that receipt.
 
-The intake service needs private storage and a review queue, HTTPS,
-limits on total request size and recording length, rate limits, server-side
-validation of the audio, and duplicate protection by receipt ID. Keep consent
-version and receipt with the recording, give the speaker a clear way to
-request removal, and require human review before use. Restrict browser access
-to the guide’s deployed origins. Keep administrative credentials on the server.
-The recording permission in this interface covers speech recognition training.
-Collect separate permission for public release, evaluation, or voice synthesis.
+A browser recording can last up to 20 seconds. The server checks the request
+size and audio container header, limits intake volume, and stores audio in a
+private bucket. The review queue stores the receipt, consent version, audio
+hash, and a pending status. Reviewers must listen to the recording and check
+its transcript and actual duration before training. Administrative credentials
+stay on the server. To request removal, keep your receipt and contact the
+[Zomi Research Institute](https://zomiresearch.org).
+
+The recording permission covers speech recognition training. Ask separately
+for permission before using contributed recordings for public release,
+evaluation, or voice synthesis.
 
 ## Verify a deployment
 
