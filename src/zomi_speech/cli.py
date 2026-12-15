@@ -10,6 +10,7 @@ from typing import Sequence
 
 from zomi_speech.benchmark import audio_file, read_manifest, score
 from zomi_speech.preflight import audit_manifest
+from zomi_speech.sample_data import write_sample_packet
 from zomi_speech.training import export_training
 
 LANGUAGE = "Zomi"
@@ -49,6 +50,10 @@ def _parser() -> argparse.ArgumentParser:
         "prepare", help="write a CSV with blank references for human transcription"
     )
     prepare.add_argument("audio", type=Path, nargs="+")
+    samples = commands.add_parser(
+        "sample-data", help="create practice WAV files and a blank review template"
+    )
+    samples.add_argument("output", type=Path, help="new output directory")
     validate = commands.add_parser(
         "validate", help="check a reference CSV and audio before running a checkpoint"
     )
@@ -138,6 +143,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the command and return its process exit code."""
     args = _parser().parse_args(argv)
     try:
+        if args.command == "sample-data":
+            write_sample_packet(args.output)
+            print(args.output)
+            return 0
         if args.command == "export-data":
             export_report = export_training(args.manifest, args.output)
             print(json.dumps(export_report, indent=2))

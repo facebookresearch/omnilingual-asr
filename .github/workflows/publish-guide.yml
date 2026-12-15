@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   pages:
+    if: github.repository == 'disciplesian/zomi-speech'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

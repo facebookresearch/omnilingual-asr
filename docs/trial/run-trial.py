@@ -62,9 +62,7 @@ def summary(result: dict[str, Any], modes: dict[str, str], device: str) -> str:
     for run in result["runs"]:
         for mode, title in (("read", "Read aloud"), ("speak", "Spontaneous")):
             clips = [
-                clip
-                for clip in run["clips"]
-                if modes[Path(clip["audio"]).stem] == mode
+                clip for clip in run["clips"] if modes[Path(clip["audio"]).stem] == mode
             ]
             wer = rate(clips, "word_errors", "reference_words")
             cer = rate(clips, "character_errors", "reference_characters")
