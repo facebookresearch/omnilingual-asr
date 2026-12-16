@@ -155,8 +155,9 @@ GitHub Pages publishes the files in `docs/`. The
 the same committed guide and a matching source ZIP. Pull requests build an
 artifact for review. Changes to the guide on `main` also publish to
 `ZomiLanguage/zomi-speech` when `HF_TOKEN` is available. Use a fine-grained
-Hugging Face write token scoped to that Space and store it as a GitHub Actions
-repository secret named `HF_TOKEN`. Use the workflow artifact for a manual
+Hugging Face write token scoped to that Space and store it as the Actions
+secret `HF_TOKEN` in the `HF_TOKEN` deployment environment. Only the publishing
+job on `main` uses that environment. Use the workflow artifact for a manual
 release if the secret is unavailable.
 
 To build a local release without credentials, run:

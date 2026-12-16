@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  build:
     if: github.repository == 'disciplesian/zomi-speech'
     runs-on: ubuntu-latest
     steps:
@@ -34,14 +34,31 @@ jobs:
           path: ${{ runner.temp }}/zomi-speech-space
           if-no-files-found: error
           include-hidden-files: true
+  publish:
+    if: github.repository == 'disciplesian/zomi-speech' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    environment:
+      name: HF_TOKEN
+      url: https://huggingface.co/spaces/ZomiLanguage/zomi-speech
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: zomi-speech-space
+          path: ${{ runner.temp }}/zomi-speech-space
       - name: Publish the existing Hugging Face Space
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           if [[ -z "$HF_TOKEN" ]]; then
             echo "::warning::HF_TOKEN is missing. The Space release is available as a workflow artifact."
-            echo 'Built the Space release. Publishing requires the repository secret HF_TOKEN.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Built the Space release. Publishing requires the HF_TOKEN secret in the HF_TOKEN environment.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           python -m pip install "huggingface_hub>=0.36,<2"
