@@ -66,7 +66,8 @@ takes, select one with the participant. Keep every pilot speaker out of all
 training and development data.
 
 ```sql
-select s.id, s.pilot_clip_id, s.object_path, s.audio_sha256, s.transcript, s.speaker_code
+select s.id, s.pilot_clip_id, s.object_path, s.audio_sha256, s.transcript, s.speaker_code,
+       s.consent_version, s.review_status, s.reviewed_at
 from public.zomi_speech_submissions s
 join storage.objects o on o.bucket_id = 'zomi-speech-intake' and o.name = s.object_path
 where s.consent_version = 'zomi-speech-evaluation-v1'
@@ -75,11 +76,21 @@ where s.consent_version = 'zomi-speech-evaluation-v1'
 order by s.pilot_clip_id, s.received_at;
 ```
 
-Copy only one reviewed clip per assigned prompt into the private
-[two-speaker trial packet](assets/zomi-speech-trial.zip). Convert a copy to
-mono 16 kHz WAV and name it by the clip code from the roster. Fill the private
-review and recording logs with the verified information and run the packet
-checker before comparing models.
+Save the query result as `selected.csv` in your private workspace. Keep exactly
+one confirmed take per prompt for slots 01 and 02. Download the selected originals
+from the private bucket without renaming them. Install Python 3.11 or newer and
+FFmpeg, then run the [packet builder](trial/prepare-trial.py) from the repository:
+
+```sh
+python docs/trial/prepare-trial.py /path/to/private/selected.csv \
+  /path/to/private/originals /path/to/private/evaluation-packet
+```
+
+The builder verifies the ten receipts, checksums, consent scopes, transcripts,
+and speaker slots. It converts copies to WAV, checks duration and duplicates,
+and runs the existing packet checker. Enter any device or room details you
+collected in the private recording log. Run `python run-trial.py` from the
+completed packet to compare the checkpoints.
 
 ## Prepare a private training export
 
