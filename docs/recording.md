@@ -19,7 +19,8 @@ permission, or leaves the page. The app never queues an upload in the background
 The guide sends contributions to the private Zomi Speech intake. It uses a
 public anonymous API key for the Edge Function gateway and sends a multipart HTTPS POST with
 `audio` (the clip), `id` (a client-generated UUID), and `consent`
-(the acknowledged permission version). A successful response is a 2xx status
+(the acknowledged permission version). Submissions from a pilot prompt also
+carry its public `pilot_clip_id` and use the evaluation permission version. A successful response is a 2xx status
 and a JSON object with `receipt` equal to the submitted UUID. A retry uses the
 same UUID. The receipt can be copied after a confirmed submission. The browser never marks a clip as received without that receipt.
 
@@ -31,9 +32,9 @@ its transcript and actual duration before training. Administrative credentials
 stay on the server. To request removal, keep your receipt and contact the
 [Zomi Research Institute](https://zomiresearch.org).
 
-The recording permission covers speech recognition training. Ask separately
-for permission before using contributed recordings for public release,
-evaluation, or voice synthesis.
+The general recorder asks for training permission. The assigned pilot asks
+for evaluation permission and sends its separate consent version. Seek
+additional permission before publishing audio or using it for voice synthesis.
 
 ## Review and prepare contributed clips
 

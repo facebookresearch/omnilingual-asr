@@ -26,16 +26,19 @@ reviewer before sending the links.
 - [Second speaker · slot 02](index.html?slot=pilot-s02#pilot)
 
 **Speaker instructions.** Open a prompt in the recorder, tap Record, stop and
-listen, then save the clip. The file name includes the assigned clip ID.
-Repeat for the other four prompts. Deliver the originals privately to your
-coordinator using the method they provide. The coordinator should record
-your specific consent for evaluation before collecting the clips.
+listen, then select the evaluation permission and send the clip. Share the
+receipt privately with your coordinator and repeat for the other prompts.
+You can also save the clip locally. The file name contains the assigned clip ID.
+If you use another private delivery method, confirm your evaluation permission
+with the coordinator before sharing the audio.
 
 **Coordinator instructions.** Use the [device checklist](review.md#pilot-device-checks)
 to note the device and browser for each speaker. Before processing the audio,
 confirm the private consent record covers evaluation and the two speakers
-are excluded from all training and development splits. The pilot recorder saves
-locally. The general studio’s direct submission permission covers training.
+are excluded from all training and development splits. Match the submitted
+receipt and clip code with your private roster. A public slot link alone
+does not establish who recorded a clip. The general studio’s direct submission
+permission covers training.
 
 **Invitation to share privately**
 

@@ -60,7 +60,7 @@
             <div class="studio-controls">
               <div id="pilot-clip" class="pilot-clip" hidden>
                 <strong id="pilot-clip-title"></strong>
-                <p>Listen and save a copy. Give it directly to your pilot coordinator after confirming your permission for evaluation.</p>
+                <p>Listen, then send with evaluation consent or save a copy for your coordinator.</p>
                 <a href="#pilot">Back to assigned prompts</a>
               </div>
               <fieldset class="prompt-mode">
@@ -85,7 +85,7 @@
                 <label for="voice-receipt-code">Your submission receipt</label>
                 <input id="voice-receipt-code" type="text" readonly spellcheck="false">
                 <button class="button studio-secondary" id="copy-voice-receipt" type="button">Copy receipt</button>
-                <p>Keep this code if you ever need to request removal.</p>
+                <p>Keep this code if you ever need to request removal.</p><p id="pilot-receipt-note" hidden>Share this receipt privately with your pilot coordinator to confirm which clip is yours.</p>
               </div>
               <details class="studio-help">
                 <summary>Microphone and home-screen help</summary>
@@ -100,7 +100,7 @@
                 <fieldset id="voice-permissions" hidden>
                   <legend>Permission to contribute</legend>
                   <p>Send only your own voice. Avoid names, addresses and other people’s voices. A reviewer checks each contribution before it can be used.</p>
-                  <label><input id="voice-consent" type="checkbox" required> I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to train Zomi speech recognition. I can request removal using the receipt.</label>
+                  <label><input id="voice-consent" type="checkbox" required> <span id="training-consent-text">I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to train Zomi speech recognition. I can request removal using the receipt.</span><span id="evaluation-consent-text" hidden>I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to evaluate Zomi speech recognition. I can request removal using the receipt.</span></label>
                   <button class="button studio-primary" id="send-voice" type="submit" disabled>Send recording for review</button>
                 </fieldset>
               </form>

@@ -140,9 +140,14 @@ test("an unverified receipt keeps playback and lets the speaker retry", async ()
   assert.match(get("#voice-status").textContent, /confirm delivery/);
 });
 
-test("evaluation prompts produce slot-named local clips with no training upload", async () => {
+test("evaluation prompts require evaluation consent and send their clip code", async () => {
   let submissions = 0;
-  const { get } = fixture({ onSend: async () => { submissions++; } });
+  const { get } = fixture({ onSend: async (_endpoint, options) => {
+    submissions++;
+    assert.equal(options.body.get("consent"), "zomi-speech-evaluation-v1");
+    assert.equal(options.body.get("pilot_clip_id"), "pilot-s01-01");
+    return {ok: true, json: async () => ({receipt: options.body.get("id")})};
+  } });
   const select = clip => get("#recording-studio").dispatchEvent(new CustomEvent("pilot-prompt", {
     detail: {clip_id: clip, mode: "read", prompt: "Ka lawm hi."},
   }));
@@ -152,13 +157,17 @@ test("evaluation prompts produce slot-named local clips with no training upload"
   await click(get("#record-voice"));
   await click(get("#stop-voice"));
   assert.equal(get("#save-voice").download, "pilot-s01-01.m4a");
-  assert.equal(get("#voice-form").hidden, true);
-  get("#voice-consent").checked = true;
+  assert.equal(get("#voice-form").hidden, false);
+  assert.equal(get("#evaluation-consent-text").hidden, false);
+  assert.equal(get("#training-consent-text").hidden, true);
   await click(get("#voice-form"), "submit");
   assert.equal(submissions, 0);
   select("pilot-s01-02");
   assert.equal(get("#pilot-clip-title").textContent, "Pilot clip pilot-s01-01");
-  await click(get("#save-voice"));
+  get("#voice-consent").checked = true;
+  await click(get("#voice-form"), "submit");
+  assert.equal(submissions, 1);
+  assert.equal(get("#pilot-receipt-note").hidden, false);
   select("pilot-s01-02");
   assert.equal(get("#pilot-clip-title").textContent, "Pilot clip pilot-s01-02");
   assert.equal(get("#record-voice").hidden, false);

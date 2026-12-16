@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `zomi-speech:${scope.pathname}:`;
-const cacheName = `${cachePrefix}studio-v3`;
+const cacheName = `${cachePrefix}studio-v4`;
 const pageUrl = new URL("index.html", scope);
 const resources = [
   "index.html",

@@ -1,6 +1,8 @@
 const API = Deno.env.get("SUPABASE_URL")!;
 const SERVER_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const CONSENT = "zomi-speech-training-v1";
+const TRAIN_CONSENT = "zomi-speech-training-v1";
+const EVAL_CONSENT = "zomi-speech-evaluation-v1";
+const pilotPattern = /^pilot-s(?:0[1-9]|1[0-2])-0[1-5]$/;
 const MAX_AUDIO_BYTES = 4 * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_AUDIO_BYTES + 16384;
 const BUCKET = "zomi-speech-intake";
@@ -79,8 +81,14 @@ Deno.serve(async (request) => {
   }
   const clip = form.get("audio");
   const id = form.get("id");
-  if ([...form.keys()].length !== 3 || typeof id !== "string" || !uuid.test(id) ||
-      form.get("consent") !== CONSENT || !(clip instanceof File) ||
+  const consent = form.get("consent");
+  const pilot = form.get("pilot_clip_id");
+  const fields = [...form.keys()];
+  const training = consent === TRAIN_CONSENT && pilot === null && fields.length === 3;
+  const evaluation = consent === EVAL_CONSENT && typeof pilot === "string" &&
+    pilotPattern.test(pilot) && fields.length === 4;
+  if ((!training && !evaluation) || typeof id !== "string" || !uuid.test(id) ||
+      !(clip instanceof File) ||
       clip.size < 24 || clip.size > MAX_AUDIO_BYTES) {
     return reply(400, { error: "Invalid recording or consent" });
   }
@@ -99,6 +107,7 @@ Deno.serve(async (request) => {
       body: JSON.stringify({
         p_id: id, p_audio_sha256: hash, p_object_path: objectPath,
         p_mime_type: type, p_audio_bytes: clip.size,
+        p_consent_version: consent, p_pilot_clip_id: pilot,
       }),
     });
     if (!reservation.ok) return reply(503, { error: "Intake is unavailable" });

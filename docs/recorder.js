@@ -15,6 +15,9 @@ const settings = studio.querySelector("#voice-permissions");
 const prompt = studio.querySelector("#voice-prompt");
 const offlineNotice = studio.querySelector("#voice-offline");
 const receipt = studio.querySelector("#voice-receipt");
+const trainingConsent = studio.querySelector("#training-consent-text");
+const evaluationConsent = studio.querySelector("#evaluation-consent-text");
+const pilotReceiptNote = studio.querySelector("#pilot-receipt-note");
 const receiptCode = studio.querySelector("#voice-receipt-code");
 const copyReceipt = studio.querySelector("#copy-voice-receipt");
 const pilotCard = studio.querySelector("#pilot-clip");
@@ -53,10 +56,13 @@ function showState(next) {
   record.hidden = next !== "ready";
   stop.hidden = next !== "recording";
   reset.hidden = !["review", "sent"].includes(next);
-  form.hidden = !endpoint || Boolean(pilotPrompt) || next !== "review";
+  form.hidden = !endpoint || next !== "review";
   settings.hidden = form.hidden;
   download.hidden = !["review", "sent"].includes(next);
   receipt.hidden = next !== "sent";
+  pilotReceiptNote.hidden = !pilotPrompt;
+  trainingConsent.hidden = Boolean(pilotPrompt);
+  evaluationConsent.hidden = !pilotPrompt;
   pilotCard.hidden = !pilotPrompt;
   promptPicker.hidden = Boolean(pilotPrompt);
   leavePilot.hidden = !pilotPrompt || next !== "ready";
@@ -128,7 +134,7 @@ function acceptRecording() {
   const clipName = pilotPrompt?.clip_id || `zomi-${recordingId.slice(0, 8)}`;
   download.download = `${clipName}.${extension}`;
   status.textContent = pilotPrompt
-    ? "Listen and save your pilot recording. Then open the next assigned prompt."
+    ? "Listen to your pilot recording. You can send it for evaluation or save a copy."
     : endpoint
     ? "Play your recording. When it sounds right, review the permission below and send it."
     : "Play your recording. Save a copy to keep it on your device.";
@@ -253,13 +259,14 @@ copyReceipt.addEventListener("click", async () => {
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (pilotPrompt || !endpoint || !recording || state !== "review" || !consent.checked || navigator.onLine === false) return;
+  if (!endpoint || !recording || state !== "review" || !consent.checked || navigator.onLine === false) return;
   showState("sending");
   status.textContent = "Sending your recording…";
   const request = new FormData();
   request.append("audio", recording, download.download);
   request.append("id", recordingId);
-  request.append("consent", "zomi-speech-training-v1");
+  request.append("consent", pilotPrompt ? "zomi-speech-evaluation-v1" : "zomi-speech-training-v1");
+  if (pilotPrompt) request.append("pilot_clip_id", pilotPrompt.clip_id);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {

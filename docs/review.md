@@ -10,7 +10,7 @@ transcripts, and speaker code register in approved private storage.
 In the Supabase SQL Editor, run:
 
 ```sql
-select id, object_path, mime_type, received_at
+select id, object_path, mime_type, consent_version, pilot_clip_id, received_at
 from public.zomi_speech_submissions
 where review_status = 'pending' and received_at is not null
 order by received_at, id
@@ -54,6 +54,32 @@ Accept clips from 1 to 20 seconds with a verified transcript and stable speaker
 code. Rejection reasons are `test`, `quality`, `wrong_language`, `privacy`,
 `consent`, `speaker_unknown`, and `duration`. A second reviewer should spot-check
 the transcript and speaker assignments before a dataset is frozen.
+
+## Assemble the private evaluation pilot
+
+Open only submissions with `consent_version = 'zomi-speech-evaluation-v1'`
+for the pilot. Ask each participant to share their receipt privately.
+Match the receipt and `pilot_clip_id` with the assigned participant in
+your private roster before approving a transcript. Use the assigned slot
+(e.g. `pilot-s01`) as the reviewed speaker code. If a prompt has multiple
+takes, select one with the participant. Keep every pilot speaker out of all
+training and development data.
+
+```sql
+select s.id, s.pilot_clip_id, s.object_path, s.audio_sha256, s.transcript, s.speaker_code
+from public.zomi_speech_submissions s
+join storage.objects o on o.bucket_id = 'zomi-speech-intake' and o.name = s.object_path
+where s.consent_version = 'zomi-speech-evaluation-v1'
+  and s.review_status = 'accepted' and s.reviewed_at is not null
+  and s.speaker_code = left(s.pilot_clip_id, 9)
+order by s.pilot_clip_id, s.received_at;
+```
+
+Copy only one reviewed clip per assigned prompt into the private
+[two-speaker trial packet](assets/zomi-speech-trial.zip). Convert a copy to
+mono 16 kHz WAV and name it by the clip code from the roster. Fill the private
+review and recording logs with the verified information and run the packet
+checker before comparing models.
 
 ## Prepare a private training export
 
