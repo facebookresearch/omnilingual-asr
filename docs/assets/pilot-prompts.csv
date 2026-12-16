@@ -1,0 +1,61 @@
+﻿clip_id,speaker_slot,mode,target_condition,topic,prompt
+pilot-s01-01,pilot-s01,read,quiet,greetings,Zingsang ciangin ka lawmte tawh ka kihou hi.
+pilot-s01-02,pilot-s01,read,quiet,routine,An ka nekhit ciangin ka khualzin ding hi.
+pilot-s01-03,pilot-s01,read,everyday,weather,"Tuni-in huih a nung a, khua a vot hi."
+pilot-s01-04,pilot-s01,speak,quiet,routine,Tell us one thing you usually do after waking up.
+pilot-s01-05,pilot-s01,speak,everyday,routine,Describe what you did before recording this clip.
+pilot-s02-01,pilot-s02,read,quiet,family,Ka innkuan tawh an ka nekhawm uh hi.
+pilot-s02-02,pilot-s02,read,quiet,travel,Zing ciangin ka lawmte tawh khua dang ka pai ding hi.
+pilot-s02-03,pilot-s02,read,everyday,directions,Lam a thei kei leh mi khat ka dong ding hi.
+pilot-s02-04,pilot-s02,speak,quiet,food,Describe how you prepare a food you enjoy.
+pilot-s02-05,pilot-s02,speak,everyday,food,Tell us what you ate for a recent meal.
+pilot-s03-01,pilot-s03,read,quiet,food,"Ka nu in an hong huan a, ka pa in tui hong puak hi."
+pilot-s03-02,pilot-s03,read,quiet,market,Keimah in sa leh singthei ka lei hi.
+pilot-s03-03,pilot-s03,read,everyday,work,Tuni-in ka nasep ka zo taktak hi.
+pilot-s03-04,pilot-s03,speak,quiet,directions,Explain how to get from one familiar public place to another without giving an address.
+pilot-s03-05,pilot-s03,speak,everyday,travel,Describe something you would pack for a short trip and explain why.
+pilot-s04-01,pilot-s04,read,quiet,time,Zing nai sagih ciangin ka inn pan ka paikhia ding hi.
+pilot-s04-02,pilot-s04,read,quiet,school,Sang naupangte in laisim uh hi.
+pilot-s04-03,pilot-s04,read,everyday,technology,Ka lawmpa kiangah lai tomno ka khak hi.
+pilot-s04-04,pilot-s04,speak,quiet,weather,Describe today’s weather in a sentence or two.
+pilot-s04-05,pilot-s04,speak,everyday,weather,Explain what you usually do when it rains.
+pilot-s05-01,pilot-s05,read,quiet,numbers,Ka khut sungah sum tawmno ka nei hi.
+pilot-s05-02,pilot-s05,read,quiet,numbers,Naupang thum in laibu nih a sim uh hi.
+pilot-s05-03,pilot-s05,read,everyday,food,Nek ding an tawmno leh dawn ding tui hong pia in.
+pilot-s05-04,pilot-s05,speak,quiet,family,Describe an activity your family enjoys without using anyone’s name.
+pilot-s05-05,pilot-s05,speak,everyday,home,Describe a familiar room without identifying where you live.
+pilot-s06-01,pilot-s06,read,quiet,weather,Guah a zuat manin kong khak in.
+pilot-s06-02,pilot-s06,read,quiet,request,Hiai laibu ka sin dingin hong pia thei ding hiam?
+pilot-s06-03,pilot-s06,read,everyday,question,Na inn ah bang hun ciangin na ciah ding hiam?
+pilot-s06-04,pilot-s06,speak,quiet,school,Describe something you enjoyed learning.
+pilot-s06-05,pilot-s06,speak,everyday,work,Explain a simple task you do regularly without naming a workplace.
+pilot-s07-01,pilot-s07,read,quiet,question,Na unau tawh tua mun ah na pai ngei hiam?
+pilot-s07-02,pilot-s07,read,quiet,negation,Tuni-in ka pai thei nai kei hi.
+pilot-s07-03,pilot-s07,read,everyday,routine,Ka khut ka sil khit ciangin an ka ne hi.
+pilot-s07-04,pilot-s07,speak,quiet,market,Tell us how you choose a fruit or vegetable at the market.
+pilot-s07-05,pilot-s07,speak,everyday,market,Describe a recent shopping trip without sharing personal details.
+pilot-s08-01,pilot-s08,read,quiet,travel,Lam sau ka pai khit ciangin ka tawlnga hi.
+pilot-s08-02,pilot-s08,read,quiet,animals,Ka ui in kong geiah hong ngak hi.
+pilot-s08-03,pilot-s08,read,everyday,home,Ka inn mai ah singkung khat a om hi.
+pilot-s08-04,pilot-s08,speak,quiet,technology,Explain how to turn down the volume on a phone.
+pilot-s08-05,pilot-s08,speak,everyday,technology,Describe when you prefer to call someone instead of sending a message.
+pilot-s09-01,pilot-s09,read,quiet,work,Ka nasep zawh ciangin ka inn ah ka ciah hi.
+pilot-s09-02,pilot-s09,read,quiet,community,Ka lawmte tawh khuapi sungah ka kimu uh hi.
+pilot-s09-03,pilot-s09,read,everyday,encouragement,"Na lungkia kei in, i sep khawm ding hi."
+pilot-s09-04,pilot-s09,speak,quiet,community,Describe something neighbors can do together.
+pilot-s09-05,pilot-s09,speak,everyday,community,Explain how you would welcome a visitor.
+pilot-s10-01,pilot-s10,read,quiet,request,Na gen thute hong gen kik in.
+pilot-s10-02,pilot-s10,read,quiet,time,Nidang ni khat bangin tuni zong ka nasem hi.
+pilot-s10-03,pilot-s10,read,everyday,technology,"Aw ka za hi, ahi zongin na mai ka mu thei kei hi."
+pilot-s10-04,pilot-s10,speak,quiet,time,Say when you would like to meet a friend and why that time works.
+pilot-s10-05,pilot-s10,speak,everyday,time,Describe a plan you have for an ordinary weekend.
+pilot-s11-01,pilot-s11,read,quiet,family,Ka naupangte tawh tangthu ka genkhawm hi.
+pilot-s11-02,pilot-s11,read,quiet,travel,Zing ciangin lam pai ding pen ka ngaihsun hi.
+pilot-s11-03,pilot-s11,read,everyday,home,Ka inn sungah meivak ka hal hi.
+pilot-s11-04,pilot-s11,speak,quiet,request,How would you ask someone to repeat a sentence more slowly?
+pilot-s11-05,pilot-s11,speak,everyday,question,Ask two questions you might ask on a first visit to a town.
+pilot-s12-01,pilot-s12,read,quiet,food,An a lum lai in i ne ding hi.
+pilot-s12-02,pilot-s12,read,quiet,greetings,Nang tawh ka kimuh manin ka lungdam hi.
+pilot-s12-03,pilot-s12,read,everyday,community,I ki huhkhawm leh nasep a baih zaw ding hi.
+pilot-s12-04,pilot-s12,speak,quiet,animals,Describe an animal you have seen recently.
+pilot-s12-05,pilot-s12,speak,everyday,culture,Describe an everyday custom you would like children to learn.

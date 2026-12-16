@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record, review, benchmark, and train speech recognition for the Zomi language.">
+  <meta name="theme-color" content="#103f3a">
+  <title>Zomi Speech · Zomi Research Institute</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/zomi-speech-192.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="recorder.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="./" aria-label="Zomi Speech home"><img src="assets/zri-logo.webp" alt="" width="38" height="38"> Zomi Speech</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/disciplesian/zomi-speech">GitHub</a>
+        <a href="https://huggingface.co/ZomiLanguage">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+  <main id="start">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">ZOMI RESEARCH INSTITUTE</p>
+          <h1 id="title">Zomi Speech</h1>
+          <p>Turn Zomi recordings into searchable text. Help improve the model by recording, reviewing, or evaluating speech.</p>
+          <a class="button" href="#recording-studio">Record your voice <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure>
+          <img src="assets/zogam.webp" alt="Illustrated Zogam landscape with layered mountain ridges, morning mist and a hillside settlement" width="1300" height="433" fetchpriority="high">
+          <figcaption>Zogam · Landscape illustration</figcaption>
+        </figure>
+      </section>
+      <section aria-label="Project guides" class="guides">
+        <nav class="tab-list" aria-label="Guide sections">
+          <a href="#contribute">🎙 Record &amp; contribute</a>
+          <a href="#listen">▶ Listen &amp; learn</a>
+          <a href="#benchmark">Benchmark</a>
+          <a href="#train">Train</a>
+        </nav>
+        <section id="contribute" class="panel">
+          <section id="recording-studio" class="studio" aria-labelledby="studio-title" data-submission-url="https://kqtvfkkaymgliorxpqpt.supabase.co/functions/v1/zomi-speech-intake" data-submission-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdHZma2theW1nbGlvcnhwcXB0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0NjM2ODcsImV4cCI6MjA4MjAzOTY4N30.jFvwzy9udwpgfU6q4ujIZ8G_Ky3vaGUYUwBtW0Md5gY">
+            <div class="studio-intro">
+              <p class="eyebrow">YOUR VOICE, YOUR CHOICE</p>
+              <h2 id="studio-title">Record your Zomi voice</h2>
+              <p>Tap Record, speak for up to 20 seconds, then listen to your clip before saving or sending it.</p>
+              <ol class="studio-steps" aria-label="Recording steps">
+                <li><span aria-hidden="true">●</span> Record</li>
+                <li><span aria-hidden="true">▶</span> Listen</li>
+                <li><span aria-hidden="true">✓</span> Send</li>
+              </ol>
+              <p><a href="recording.md">Recording and privacy guide</a></p>
+              <a id="open-direct" target="_blank" rel="noopener" hidden>Open the recording studio in a new tab</a>
+            </div>
+            <div class="studio-controls">
+              <div id="pilot-clip" class="pilot-clip" hidden>
+                <strong id="pilot-clip-title"></strong>
+                <p>Listen, then send with evaluation consent or save a copy for your coordinator.</p>
+                <a href="#pilot">Back to assigned prompts</a>
+              </div>
+              <fieldset class="prompt-mode">
+                <legend>Choose a prompt</legend>
+                <label><input type="radio" name="prompt-mode" value="speak" checked> Speak freely</label>
+                <label><input type="radio" name="prompt-mode" value="read"> Read aloud</label>
+              </fieldset>
+              <button class="button studio-secondary" id="leave-pilot" type="button" hidden>Return to general recording</button>
+              <p id="voice-prompt" class="voice-prompt" aria-live="polite" lang="en">In Zomi, describe one thing you did today.</p>
+              <div class="recording-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <output id="voice-timer" aria-label="Elapsed recording time" aria-live="off">0:00 / 0:20</output>
+              <div class="voice-actions">
+                <button class="button studio-primary" id="record-voice" type="button"><span aria-hidden="true">●</span> Record</button>
+                <button class="button studio-stop" id="stop-voice" type="button" hidden><span aria-hidden="true">■</span> Stop</button>
+                <button class="button studio-secondary" id="redo-voice" type="button" hidden>Record again</button>
+                <a class="button studio-secondary" id="save-voice" hidden download>Save recording</a>
+              </div>
+              <audio id="voice-playback" controls preload="metadata" aria-label="Your recording" hidden></audio>
+              <p id="voice-status" class="voice-status" role="status" tabindex="-1">Your browser will ask before turning on the microphone.</p>
+              <p id="voice-offline" class="voice-offline" role="status" hidden>You’re offline. You can record and save a copy. Reconnect before sending.</p>
+              <div id="voice-receipt" class="voice-receipt" hidden>
+                <label for="voice-receipt-code">Your submission receipt</label>
+                <input id="voice-receipt-code" type="text" readonly spellcheck="false">
+                <button class="button studio-secondary" id="copy-voice-receipt" type="button">Copy receipt</button>
+                <p>Keep this code if you ever need to request removal.</p><p id="pilot-receipt-note" hidden>Share this receipt privately with your pilot coordinator to confirm which clip is yours.</p>
+              </div>
+              <details class="studio-help">
+                <summary>Microphone and home-screen help</summary>
+                <ul>
+                  <li>Open this page directly in your browser if you arrived inside another app.</li>
+                  <li>If you previously blocked the microphone, allow it in your browser’s site settings and try again.</li>
+                  <li>On iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen. On Android, look for Install or Add to Home screen in the browser menu.</li>
+                </ul>
+              </details>
+              <noscript><p>Enable JavaScript to record in this browser.</p></noscript>
+              <form id="voice-form" hidden>
+                <fieldset id="voice-permissions" hidden>
+                  <legend>Permission to contribute</legend>
+                  <p>Send only your own voice. Avoid names, addresses and other people’s voices. A reviewer checks each contribution before it can be used.</p>
+                  <label><input id="voice-consent" type="checkbox" required> <span id="training-consent-text">I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to train Zomi speech recognition. I can request removal using the receipt.</span><span id="evaluation-consent-text" hidden>I’m 18 or older and agree that Zomi Research Institute may privately store, review, and use this recording to evaluate Zomi speech recognition. I can request removal using the receipt.</span></label>
+                  <button class="button studio-primary" id="send-voice" type="submit" disabled>Send recording for review</button>
+                </fieldset>
+              </form>
+            </div>
+          </section>
+          <div class="panel-heading"><p class="eyebrow">FOR SPEAKERS & REVIEWERS</p><h2>Prepare audio and transcripts</h2><p>Listen to what was spoken, write a verbatim transcript, and work with a Zomi reviewer before using it for evaluation or training.</p></div>
+          <div class="tasks">
+            <article><span aria-hidden="true">◉</span><h3>Record</h3><p>Choose a quiet room. Aim for 5–20 seconds of natural Zomi speech per clip.</p></article>
+            <article><span aria-hidden="true">Aa</span><h3>Transcribe</h3><p>Use Zomi spelling and keep what was actually spoken, including names and repeated words.</p></article>
+            <article><span aria-hidden="true">✓</span><h3>Review</h3><p>Listen again with a second speaker. Confirm consent for the intended use before marking a row approved.</p></article>
+          </div>
+          <form id="manifest-form">
+            <div><h3>Create a review CSV</h3><p>Select audio files to fill in their names. This page keeps the audio on your device.</p></div>
+            <label for="clips">Recording files</label>
+            <input type="file" id="clips" accept=".wav,.flac" multiple required>
+            <button class="button" type="submit">Download review CSV</button>
+            <p id="manifest-status" role="status"></p>
+          </form>
+          <p class="note">Keep the CSV beside its recordings. Fill in a consistent speaker ID, split, and reviewed transcript. Use a private ID in place of a speaker’s name. Leave the review status pending until a human reviewer confirms it.</p>
+          <a href="assets/review-template.csv" download>Download a blank CSV template</a>
+          <section id="pilot" class="pilot" data-prompts="assets/pilot-prompts.json" aria-labelledby="pilot-title">
+            <h3 id="pilot-title">First Zomi Speech pilot</h3>
+            <p>Sixty evaluation slots across 12 speakers. If your coordinator assigned you a slot, select it to see your five prompts. The read-aloud lines are drafts for a Zomi speaker to check before recording.</p>
+            <label for="pilot-slot">Assigned speaker slot</label>
+            <select id="pilot-slot"><option value="">Choose a slot</option></select>
+            <p><a href="pilot.md">Pilot instructions for speakers and coordinators</a></p>
+            <p id="pilot-status" role="status"></p>
+            <ol id="pilot-cards"></ol>
+            <ul class="pilot-links">
+              <li><a href="assets/zomi-speech-trial.zip" download="zomi-speech-trial.zip">Download the 10-clip trial kit</a></li>
+              <li><a href="assets/pilot-prompts.csv" download="pilot-prompts.csv">Recording prompts CSV</a></li>
+              <li><a href="assets/pilot-review.csv" download="pilot-review.csv">Prefilled review queue</a></li>
+              <li><a href="assets/pilot-recording-log.csv" download="pilot-recording-log.csv">Recording and review log</a></li>
+            </ul>
+          </section>
+        </section>
+        <section id="listen" class="panel">
+          <div class="panel-heading"><h2>Listen and learn</h2><p>Play back your own voice in the recording studio. Comparing the clip with what you wrote helps you check the transcript.</p></div>
+          <p>Speech recognition turns recordings into text. Future text-to-speech work needs recordings from speakers who explicitly agree to voice synthesis and want to help review how the generated Zomi sounds.</p>
+          <a href="#contribute">Open the recording studio</a>
+        </section>
+        <section id="benchmark" class="panel">
+          <div class="panel-heading"><p class="eyebrow">FOR EVALUATORS</p><h2>Measure how well it hears Zomi</h2><p>Build a first set of 50–100 clips with different speakers and recording conditions. Keep all benchmark speakers out of training and review each transcript while listening.</p></div>
+          <ol>
+            <li>Set <code>split</code> to <code>test</code> for every benchmark row. Mark a row <code>approved</code> after consent and transcript review.</li>
+            <li>Export and validate the benchmark. The fingerprint records the exact audio and references used.</li>
+            <li>Compare two models. Lower word and character error rates are better. Check the individual clips for recurring mistakes.</li>
+          </ol>
+          <div class="command"><pre><code>zomi-speech export-data reviewed.csv benchmark
+zomi-speech validate benchmark/heldout.csv
+zomi-speech compare benchmark/heldout.csv --device cpu &gt; comparison.json</code></pre><button type="button" data-copy>Copy</button></div>
+          <p class="note">The default 300M and 1B checkpoints download on first use. Warm the cache before comparing runtime. Reported time includes model loading and decoding.</p>
+        </section>
+        <section id="train" class="panel">
+          <div class="panel-heading"><p class="eyebrow">FOR FIRST-TIME TRAINERS</p><h2>Fine-tune your first model</h2><p>Run a baseline before training. Start with the default small CTC recipe on a CUDA system you control. The community review step comes before any model run.</p></div>
+          <figure class="diagram" tabindex="0"><img src="assets/training-steps.svg" width="960" height="215" alt="Training steps: record with consent, transcribe, review, split by speaker, fine-tune, evaluate on held-out audio."></figure>
+          <p><a href="practice.html">Play or save ten WAV practice samples</a> directly in your browser.</p>
+          <p><a href="assets/zomi-speech-quickstart.zip" download="zomi-speech-quickstart.zip">Download the practice packet</a>. It contains two WAV test tones and a blank review CSV. Use the tones to practise preparing a manifest without downloading a model.</p>
+          <details open><summary>1. Install and check</summary><p>Install Git and Python. Follow the <a href="https://github.com/disciplesian/zomi-speech#install">matching PyTorch and fairseq2 setup</a> before running the commands.</p><div class="command"><pre><code>git clone https://github.com/disciplesian/zomi-speech.git
+cd zomi-speech
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+zomi-speech --help</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>2. Export your reviewed data</summary><p>Convert recordings to mono 16 kHz WAV or FLAC, and keep clips within 30 seconds. Assign each speaker to exactly one of train, dev, or test. Use test speakers only for the final evaluation.</p><div class="command"><pre><code>zomi-speech export-data reviewed.csv prepared</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>3. Run the starter recipe</summary><p>The export creates the asset card and recipe locally. Run this command from the repository root on your training machine.</p><div class="command"><pre><code>FAIRSEQ2_USER_ASSET_DIR="$PWD/prepared/assets" \
+  python -m workflows.recipes.wav2vec2.asr runs/zomi-first \
+  --config-file prepared/ctc-finetune.yaml</code></pre><button type="button" data-copy>Copy</button></div></details>
+          <details><summary>4. Review and report</summary><p>Run the same test recipe for the original CTC model and your checkpoint. Replace the step number with the one listed in your training run, then review errors with Zomi speakers.</p><div class="command"><pre><code>export FAIRSEQ2_USER_ASSET_DIR="$PWD/prepared/assets"
+python -m workflows.recipes.wav2vec2.asr.eval runs/zomi-base \
+  --config-file prepared/ctc-evaluate.yaml
+python -m workflows.recipes.wav2vec2.asr.eval runs/zomi-test \
+  --config-file prepared/ctc-evaluate.yaml \
+  --config model.name=checkpoint_step_1000 \
+  common.assets.prev_checkpoint_dir="$PWD/runs/zomi-first/checkpoints"</code></pre><button type="button" data-copy>Copy</button></div></details>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>© Zomi Research Institute</strong><span>In partnership with the Zomi Computer and Internet Association (est. 2000)</span><span>Preserving the Past, Empowering the Future</span><a href="https://zomiresearch.org">zomiresearch.org</a></div></footer>
+</body>
+</html>

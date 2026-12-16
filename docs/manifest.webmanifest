@@ -1,0 +1,15 @@
+{
+  "name": "Zomi Speech",
+  "short_name": "Zomi Speech",
+  "description": "Record and listen to your Zomi speech.",
+  "id": "./",
+  "start_url": "./#recording-studio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f0",
+  "theme_color": "#103f3a",
+  "icons": [
+    {"src": "assets/zomi-speech-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/zomi-speech-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

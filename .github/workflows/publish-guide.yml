@@ -1,0 +1,32 @@
+name: Publish Zomi Speech guide
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/publish-guide.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zomi-speech-guide
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    if: github.repository == 'disciplesian/zomi-speech'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
