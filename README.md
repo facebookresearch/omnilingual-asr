@@ -147,3 +147,24 @@ The CLI and validation tools are available. The project’s first community benc
 - [Zomi Research Institute](https://zomiresearch.org) · Preserving the Past, Empowering the Future
 - [Omnilingual ASR paper and project](https://ai.meta.com/research/publications/omnilingual-asr-open-source-multilingual-speech-recognition-for-1600-languages/)
 - Code license and upstream terms in [LICENSE](LICENSE). The landscape artwork is an illustration of Zogam.
+
+## Publish the Zomi Speech guide
+
+GitHub Pages publishes the files in `docs/`. The
+[Hugging Face release workflow](.github/workflows/sync-hugging-face.yml) packages
+the same committed guide and a matching source ZIP. Pull requests build an
+artifact for review. Changes to the guide on `main` also publish to
+`ZomiLanguage/zomi-speech` when `HF_TOKEN` is available. Use a fine-grained
+Hugging Face write token scoped to that Space and store it as a GitHub Actions
+repository secret named `HF_TOKEN`. Use the workflow artifact for a manual
+release if the secret is unavailable.
+
+To build a local release without credentials, run:
+
+```sh
+python scripts/sync_space.py --stage ./zomi-speech-space-release
+```
+
+The output directory must be new. Local staging reads the Git commit at
+`HEAD`, so commit any intended changes first. Install `huggingface_hub` and
+sign in before using `--upload-stage` to publish an existing build.
