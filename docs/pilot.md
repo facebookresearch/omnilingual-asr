@@ -12,6 +12,9 @@ The pilot plans **60 clips from 12 speakers**. Each speaker gets five different 
 
 Use the [10-clip trial packet](assets/zomi-speech-trial.zip) to test slots `pilot-s01` and `pilot-s02`. The packet has its own review queue, local readiness check, and a one-command comparison and report. [Read the trial instructions](trial/START-HERE.md).
 
+Use the [practice audio page](practice.html) to check playback and file saving
+with synthetic test tones before collecting speech.
+
 ### Speaker links for the first trial
 
 Share one assigned link privately with each of two adult Zomi speakers. A slot is

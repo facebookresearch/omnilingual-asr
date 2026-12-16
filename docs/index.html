@@ -157,6 +157,7 @@ zomi-speech compare benchmark/heldout.csv --device cpu &gt; comparison.json</cod
         <section id="train" class="panel">
           <div class="panel-heading"><p class="eyebrow">FOR FIRST-TIME TRAINERS</p><h2>Fine-tune your first model</h2><p>Run a baseline before training. Start with the default small CTC recipe on a CUDA system you control. The community review step comes before any model run.</p></div>
           <figure class="diagram" tabindex="0"><img src="assets/training-steps.svg" width="960" height="215" alt="Training steps: record with consent, transcribe, review, split by speaker, fine-tune, evaluate on held-out audio."></figure>
+          <p><a href="practice.html">Play or save ten WAV practice samples</a> directly in your browser.</p>
           <p><a href="assets/zomi-speech-quickstart.zip" download="zomi-speech-quickstart.zip">Download the practice packet</a>. It contains two WAV test tones and a blank review CSV. Use the tones to practise preparing a manifest without downloading a model.</p>
           <details open><summary>1. Install and check</summary><p>Install Git and Python. Follow the <a href="https://github.com/disciplesian/zomi-speech#install">matching PyTorch and fairseq2 setup</a> before running the commands.</p><div class="command"><pre><code>git clone https://github.com/disciplesian/zomi-speech.git
 cd zomi-speech

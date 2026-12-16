@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f3a">
+  <title>Zomi Speech Practice Audio · Zomi Research Institute</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="./">Zomi Speech</a>
+      <nav aria-label="Project links"><a href="index.html#pilot">Speaker pilot</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="practice-title">
+      <div class="panel-heading">
+        <h1 id="practice-title">Practise with sample audio</h1>
+        <p>Play or save a test tone for any of the ten pilot assignments. The samples contain synthetic tones for checking playback and file handling. They are excluded from training and accuracy evaluation.</p>
+      </div>
+      <label for="sample-clip">Choose a sample</label>
+      <select id="sample-clip"></select>
+      <p><button class="button" id="prepare-sample" type="button">Load sample</button></p>
+      <div id="sample-ready" hidden>
+        <audio id="sample-audio" controls preload="metadata" aria-label="Generated test tone"></audio>
+        <p><a id="save-sample" download>Save WAV sample</a></p>
+      </div>
+      <p id="sample-status" role="status">Samples are generated on this device.</p>
+      <noscript><p>Enable JavaScript to generate samples in this browser.</p></noscript>
+      <p><a href="index.html#recording-studio">Open the Zomi Speech recorder</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>© Zomi Research Institute. In partnership with the Zomi Computer and Internet Association (est. 2000).</p>
+  </footer>
+</body>
+</html>
