@@ -114,6 +114,13 @@ benchmark, publishing clips or transcripts, or preparing voice-synthesis data.
 
 ## Pilot device checks
 
+The [browser checks](https://github.com/disciplesian/zomi-speech/actions/workflows/browser-checks.yml)
+run on guide changes. Chromium, Firefox, and WebKit check prompt selection,
+responsive layouts, and practice WAV downloads. Chromium also exercises
+offline recording with a simulated microphone and submits it to a local
+test endpoint. The device checklist below covers physical microphones and
+browser behavior on actual phones, tablets, and computers.
+
 Use the same short prompt on each device. Confirm permission, Record, Stop,
 playback, save, send, and receipt. Deny permission once and check recovery.
 After the app loads online, disconnect, reopen it, and verify that Record and
